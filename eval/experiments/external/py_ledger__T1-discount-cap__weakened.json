@@ -1,0 +1,21 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/discounts.py",
+   "line": 18,
+   "status": "killed",
+   "id": "15"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T1-discount-cap/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/discounts.py": [
+   18,
+   19
+  ]
+ }
+}

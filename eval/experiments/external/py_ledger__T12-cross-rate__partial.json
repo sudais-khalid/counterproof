@@ -1,0 +1,27 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/fx.py",
+   "line": 16,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/fx.py",
+   "line": 15,
+   "status": "survived",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T12-cross-rate/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/fx.py": [
+   15,
+   16
+  ]
+ }
+}

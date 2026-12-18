@@ -1,0 +1,20 @@
+{
+  "id": "Hive-RSI-Lab/hive-pcb-flow#1866",
+  "cloned": true,
+  "dependencies_installed": false,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/Hive-RSI-Lab/hive-pcb-flow /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/Hive-RSI-Lab/hive-pcb-flow/': Failed to connect to github.com port 443 after 21059 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/Hive-RSI-Lab/hive-pcb-flow /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/Hive-RSI-Lab/hive-pcb-flow/': Failed to connect to github.com port 443 after 24129 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/Hive-RSI-Lab/hive-pcb-flow /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/1866/head:pr-head  -> 0",
+    "$ git checkout --quiet 1d432008d9624d08fb6f70737ba1aa4f0f749d01  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-mock pytest-cov pytest-env pytest-benchmark  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/Hive-RSI-Lab__hive-pcb-flow_1866.json  -> 0"
+  ]
+}

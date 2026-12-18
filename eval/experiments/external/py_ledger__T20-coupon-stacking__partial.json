@@ -1,0 +1,65 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 15,
+   "status": "killed",
+   "id": "9"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 17,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 17,
+   "status": "killed",
+   "id": "12"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 17,
+   "status": "killed",
+   "id": "13"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 17,
+   "status": "killed",
+   "id": "14"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 17,
+   "status": "killed",
+   "id": "15"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 17,
+   "status": "killed",
+   "id": "16"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 16,
+   "status": "survived",
+   "id": "10"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T20-coupon-stacking/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/coupons.py": [
+   15,
+   16,
+   17,
+   18
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/bill.ts",
+   "line": 9,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T18-split-round-up/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/bill.ts": [
+   9
+  ]
+ }
+}

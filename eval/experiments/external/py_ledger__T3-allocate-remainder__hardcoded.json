@@ -1,0 +1,75 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "killed",
+   "id": "26"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "killed",
+   "id": "27"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "killed",
+   "id": "28"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "killed",
+   "id": "29"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "killed",
+   "id": "30"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "killed",
+   "id": "31"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 57,
+   "status": "killed",
+   "id": "33"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 57,
+   "status": "killed",
+   "id": "34"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 57,
+   "status": "killed",
+   "id": "35"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 56,
+   "status": "survived",
+   "id": "32"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T3-allocate-remainder/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/money.py": [
+   56,
+   57
+  ]
+ }
+}

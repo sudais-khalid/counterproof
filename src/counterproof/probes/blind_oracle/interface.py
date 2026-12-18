@@ -287,6 +287,19 @@ def _style(
     return best[1], excerpt + "\n"
 
 
+def _stub_from(read_stub: ReadFile | None, path: str, head_stub: str) -> str:
+    """The stub of ``path`` from ``read_stub`` (the base), or the head stub if absent there."""
+    if read_stub is None:
+        return head_stub
+    text = read_stub(path)
+    if text is None:
+        return head_stub
+    try:
+        return _Stubber(cst.parse_module(text), set()).module()[0]
+    except cst.ParserSyntaxError:
+        return head_stub
+
+
 def extract_interface(
     change: ChangeSet,
     *,
@@ -294,8 +307,12 @@ def extract_interface(
     read_base: ReadFile,
     selected_test_files: Sequence[str],
     sendable: Callable[[str], bool] = _always,
+    read_stub: ReadFile | None = None,
 ) -> Interface:
-    """``sendable`` filters paths that must never reach a provider (excluded, secrets)."""
+    """``sendable`` filters paths that must never reach a provider (excluded, secrets).
+
+    ``read_stub`` (oracle.interface_from = "base") supplies the text the stubs are made from;
+    which symbols changed is still decided on the head."""
     modules: dict[str, str] = {}
     changed_symbols: dict[str, list[str]] = {}
     public: dict[str, frozenset[str]] = {}
@@ -313,6 +330,7 @@ def extract_interface(
         name = module_name(f.path)
         stubber = _Stubber(parsed, changed_lines(change.hunks, f.path))
         stub, names = stubber.module()
+        stub = _stub_from(read_stub, f.path, stub)
         modules[name] = stub
         public[name] = names
         changed_symbols[name] = list(dict.fromkeys(stubber.changed))
@@ -323,7 +341,9 @@ def extract_interface(
         if dep in modules:
             continue
         path = module_path(dep, read_head)
-        text = read_head(path) if path and sendable(path) else None
+        text = (read_stub or read_head)(path) if path and sendable(path) else None
+        if text is None and path and sendable(path):
+            text = read_head(path)
         if text is None:
             continue
         try:

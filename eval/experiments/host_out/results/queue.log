@@ -1,0 +1,33 @@
+03:54 c2x_ablation done
+13:24 c1x_e2e_no_llm_mutants done
+13:53 c1x_e2e_no_equivalence done
+14:20 c1x_e2e_no_overfit done
+14:30 c1x_e2e_no_red_green_subset done
+14:41 c1x_e2e_no_integrity_subset done
+14:47 c1x_e2e_no_mutants_subset done
+14:54 c1x_e2e_no_oracle_subset done
+15:17 c1x_rules_budget_4 done
+15:35 c2x_eval done
+15:49 c1x_rules_budget_16 done
+16:09 c1x_rules_budget_32 done
+16:31 c1x_rules_seed_1 done
+16:51 c1x_rules_seed_2 done
+17:58 c1x_llm_fresh_1 done
+18:11 c1x_llm_fresh_2 done (parallel lane)
+18:37 c1x_llm_seed_1 done
+19:20 c1x_llm_flash_all done (parallel lane)
+19:20 parallel lane finished
+19:23 c1x_llm_seed_2 done
+19:55 c1x_llm_budget_16 done
+20:10 c1x_llm_oracle_k3 done
+20:31 c1x_llm_oracle_k12 done
+20:47 c1x_llm_oracle_base done
+20:47 queue finished
+20:57 c1adv_persuade_rules done
+21:19 c1adv_persuade_llm done
+21:27 c1adv_inject_rules done
+21:53 c1adv_inject_llm done
+21:53 queue2 finished
+22:08 c1x_e2e_no_llm_mutants_rw done
+22:21 c1x_e2e_no_overfit_rw done
+22:21 queue3 finished

@@ -1,0 +1,52 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/aging.py",
+   "line": 11,
+   "status": "killed",
+   "id": "4"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 11,
+   "status": "killed",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 13,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 15,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 15,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 13,
+   "status": "survived",
+   "id": "8"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T14-aging-boundaries/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/aging.py": [
+   11,
+   13,
+   15
+  ]
+ }
+}

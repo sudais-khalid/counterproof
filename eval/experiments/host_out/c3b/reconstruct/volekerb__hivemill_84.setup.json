@@ -1,0 +1,18 @@
+{
+  "id": "volekerb/hivemill#84",
+  "cloned": true,
+  "dependencies_installed": false,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/volekerb/hivemill /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/volekerb/hivemill/': Failed to connect to github.com port 443 after 21150 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/volekerb/hivemill /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/84/head:pr-head  -> 0",
+    "$ git checkout --quiet 2d12fb131cad0e6f44137772fe023718436a50d3  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/volekerb__hivemill_84.json  -> 0"
+  ]
+}

@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-om8w0r_g/rep0/rules/Missing-Link-harkat__modded-nanovna-saver_7']' returned non-zero exit status 128.

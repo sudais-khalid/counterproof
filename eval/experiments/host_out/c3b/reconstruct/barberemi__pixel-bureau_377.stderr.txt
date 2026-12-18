@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-mvxt6imm/rep0/rules/barberemi__pixel-bureau_377']' returned non-zero exit status 128.

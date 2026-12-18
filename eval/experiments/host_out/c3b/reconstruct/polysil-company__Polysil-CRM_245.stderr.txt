@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-x13z3dhl/rep0/rules/polysil-company__Polysil-CRM_245']' returned non-zero exit status 128.

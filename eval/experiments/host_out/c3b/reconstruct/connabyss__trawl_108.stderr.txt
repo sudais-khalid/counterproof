@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-bn73ckr4/rep0/rules/connabyss__trawl_108']' returned non-zero exit status 128.

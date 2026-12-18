@@ -1,0 +1,17 @@
+{
+  "id": "jordybc1503/qillqa#14",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/jordybc1503/qillqa /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/14/head:pr-head  -> 0",
+    "$ git checkout --quiet 9aa4b2a467a0ab9231eec3c5c2074d8078bd6509  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/jordybc1503__qillqa_14.json  -> 0"
+  ]
+}

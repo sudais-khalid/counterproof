@@ -1,0 +1,17 @@
+{
+  "id": "hickoryai/kory-source#16",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/hickoryai/kory-source /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/16/head:pr-head  -> 0",
+    "$ git checkout --quiet b0d141d8e64bebb9748a79d2b0d883b7266aa812  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-asyncio pytest-mock pytest-cov pytest-httpx pytest-benchmark  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/hickoryai__kory-source_16.json  -> 0"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "MethodExpression"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "MethodExpression"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T11-overtime-pay/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/payroll.ts": [
+   11,
+   12,
+   13
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/tax.py",
+   "line": 24,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 25,
+   "status": "survived",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 25,
+   "status": "survived",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 25,
+   "status": "survived",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T4-inclusive-tax/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/tax.py": [
+   24,
+   25
+  ]
+ }
+}

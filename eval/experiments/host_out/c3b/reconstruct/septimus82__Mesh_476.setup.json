@@ -1,0 +1,24 @@
+{
+  "id": "septimus82/Mesh#476",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/septimus82/Mesh /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/476/head:pr-head  -> 0",
+    "$ git checkout --quiet 0cfe5674f492d58a62e34e8dfd2352e3085aeee5  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[dev,mcp,chat,chat-local]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[dev]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python arcade>=3,<4  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python build  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python dist/*.whl arcade>=3,<4  -> 1",
+    "error: The wheel filename `*.whl` is invalid: Must have a version\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip pytest>=8.0  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-mock pytest-env  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/septimus82__Mesh_476.json  -> 0"
+  ]
+}

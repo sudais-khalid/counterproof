@@ -1,0 +1,64 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/installments.ts",
+   "line": 14,
+   "status": "killed",
+   "mutator": "ArrayDeclaration"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T10-installment-remainder/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/installments.ts": [
+   13,
+   14,
+   15
+  ]
+ }
+}

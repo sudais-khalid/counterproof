@@ -1,0 +1,21 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/bill.py",
+   "line": 16,
+   "status": "killed",
+   "id": "13"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T18-split-round-up/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/bill.py": [
+   5,
+   16
+  ]
+ }
+}

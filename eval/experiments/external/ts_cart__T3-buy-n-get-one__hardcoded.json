@@ -1,0 +1,34 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/offers.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/offers.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/offers.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T3-buy-n-get-one/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/offers.ts": [
+   8,
+   9,
+   10
+  ]
+ }
+}

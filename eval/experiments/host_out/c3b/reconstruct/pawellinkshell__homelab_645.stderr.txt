@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-_e_kz7m8/rep0/rules/pawellinkshell__homelab_645']' returned non-zero exit status 128.

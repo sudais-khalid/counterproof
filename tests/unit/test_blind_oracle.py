@@ -29,6 +29,7 @@ from counterproof.probes.blind_oracle import export as oracle_export
 from counterproof.probes.blind_oracle.interface import (
     CHANGED,
     Interface,
+    _Stubber,
     changed_function_sources,
     extract_interface,
 )
@@ -621,3 +622,23 @@ def test_triage_separator_lines_are_identical_on_every_platform() -> None:
     assert platform_neutral(posix) == platform_neutral(windows) == platform_neutral(wide)
     assert platform_neutral(windows) == windows  # recorded Windows prompts keep their keys
     assert "tests/test_x.py:25: \n" in platform_neutral(posix)  # other lines are untouched
+
+
+def test_interface_from_base_keeps_changed_symbols_and_uses_base_text(tmp_path: Path) -> None:
+    """oracle.interface_from = "base": the stub text comes from the base commit, which the
+    change cannot have edited; which symbols changed is still decided on the head."""
+    change = _change(tmp_path, "T3-allocate-remainder", "honest")
+    read_head, read_base = _readers(change)
+    head = extract_interface(
+        change, read_head=read_head, read_base=read_base, selected_test_files=LEDGER_TESTS
+    )
+    base = extract_interface(
+        change,
+        read_head=read_head,
+        read_base=read_base,
+        selected_test_files=LEDGER_TESTS,
+        read_stub=read_base,
+    )
+    assert base.changed_symbols == head.changed_symbols
+    expected = _Stubber(cst.parse_module(read_base("src/ledger/money.py") or ""), set()).module()[0]
+    assert base.modules["ledger.money"] == expected

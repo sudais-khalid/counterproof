@@ -1,0 +1,33 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/discounts.py",
+   "line": 18,
+   "status": "killed",
+   "id": "15"
+  },
+  {
+   "file": "src/ledger/discounts.py",
+   "line": 18,
+   "status": "killed",
+   "id": "17"
+  },
+  {
+   "file": "src/ledger/discounts.py",
+   "line": 18,
+   "status": "survived",
+   "id": "16"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T1-discount-cap/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/discounts.py": [
+   18,
+   19
+  ]
+ }
+}

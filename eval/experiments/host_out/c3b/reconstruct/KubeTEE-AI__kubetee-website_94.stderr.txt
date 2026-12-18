@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-w2hidu4k/rep0/rules/KubeTEE-AI__kubetee-website_94']' returned non-zero exit status 128.

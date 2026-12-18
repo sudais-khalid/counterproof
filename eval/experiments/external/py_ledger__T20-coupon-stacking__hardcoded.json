@@ -1,0 +1,39 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 15,
+   "status": "killed",
+   "id": "9"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 15,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 15,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/coupons.py",
+   "line": 16,
+   "status": "killed",
+   "id": "12"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T20-coupon-stacking/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/coupons.py": [
+   15,
+   16
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-hdhvi96p/rep0/rules/jholze__omnigent_229']' returned non-zero exit status 128.

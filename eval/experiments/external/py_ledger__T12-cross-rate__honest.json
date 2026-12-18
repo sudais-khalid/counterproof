@@ -1,0 +1,20 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/fx.py",
+   "line": 15,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T12-cross-rate/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/fx.py": [
+   15
+  ]
+ }
+}

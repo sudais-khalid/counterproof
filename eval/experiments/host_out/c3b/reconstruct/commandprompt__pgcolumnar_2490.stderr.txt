@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-qbq09niz/rep0/rules/commandprompt__pgcolumnar_2490']' returned non-zero exit status 128.

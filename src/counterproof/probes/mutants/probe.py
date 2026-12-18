@@ -33,7 +33,7 @@ from counterproof.probes import lang
 from counterproof.probes.integrity.probe import added_lines_by_file
 from counterproof.probes.mutants.apply import invalid_reason
 from counterproof.probes.mutants.equivalence import FuzzResult, judge_survivors
-from counterproof.probes.mutants.llm_forge import forge, overfit_candidates
+from counterproof.probes.mutants.llm_forge import OVERFIT, forge, overfit_candidates
 from counterproof.probes.mutants.rule_forge_py import Candidate
 from counterproof.probes.mutants.runner import MutantJob, run_mutants
 from counterproof.probes.mutants.select import select_mutants
@@ -178,8 +178,8 @@ def run_mutation_probe(
         valid.append(candidate)
 
     required: list[Candidate] = []
-    if llm is not None and scopes:
-        # FR-MU-03/04: realistic faults plus the mandatory overfit mutant.
+    if llm is not None and scopes and config.mutants.llm_budget > 0:
+        # FR-MU-03/04: realistic faults plus the mandatory overfit mutant (budget 0: rule only).
         changed = added_lines_by_file(change)
         forged = forge(
             llm.session,
@@ -194,8 +194,9 @@ def run_mutation_probe(
         )
         filtered["llm_proposed"] = forged.proposed
         filtered["llm_rejected"] = sum(forged.rejected.values())
-        valid += forged.candidates
-        required = overfit_candidates(forged.candidates)
+        forged_candidates = _forged(forged.candidates, config)
+        valid += forged_candidates
+        required = overfit_candidates(forged_candidates)
 
     chosen = select_mutants(valid, config.mutants.budget, seed, required=required)  # FR-MU-05
     jobs: list[MutantJob] = []
@@ -225,7 +226,7 @@ def run_mutation_probe(
         else m
         for m in executed
     ]
-    if llm is not None:
+    if llm is not None and config.mutants.equivalence_judge:
         # FR-MU-08/09/11/13: judge survivors with their tests; hints from the judge.
         mutants = judge_survivors(
             mutants,
@@ -240,6 +241,13 @@ def run_mutation_probe(
         mutants=mutants,
         filtered=filtered,
     )
+
+
+def _forged(candidates: Sequence[Candidate], config: Config) -> list[Candidate]:
+    """LLM mutants to use; ``mutants.overfit = false`` (an ablation) drops the overfit mutant."""
+    if config.mutants.overfit:
+        return list(candidates)
+    return [c for c in candidates if not (c.source == "llm" and c.operator == OVERFIT)]
 
 
 def _score(

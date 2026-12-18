@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-mhj48l5r/rep0/rules/ProcessMining-uOttawa__pm4py-ucm_320']' returned non-zero exit status 128.

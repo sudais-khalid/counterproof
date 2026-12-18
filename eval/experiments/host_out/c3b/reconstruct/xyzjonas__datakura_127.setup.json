@@ -1,0 +1,19 @@
+{
+  "id": "xyzjonas/datakura#127",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/xyzjonas/datakura /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/127/head:pr-head  -> 0",
+    "$ git checkout --quiet 61c5c1d5f74cbe9bb6b25d6bba1b990f21554dbc  -> 0",
+    "# python 3.14",
+    "$ uv venv .venv --python 3.14  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group dev  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --no-cache-dir uv  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-django  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/xyzjonas__datakura_127.json  -> 0"
+  ]
+}

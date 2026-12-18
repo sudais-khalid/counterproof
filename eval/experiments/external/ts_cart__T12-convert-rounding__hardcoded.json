@@ -1,0 +1,58 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "survived",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fx.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T12-convert-rounding/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/fx.ts": [
+   11,
+   12,
+   13
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/installments.py",
+   "line": 17,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 17,
+   "status": "killed",
+   "id": "16"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T10-installment-remainder/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/installments.py": [
+   17
+  ]
+ }
+}

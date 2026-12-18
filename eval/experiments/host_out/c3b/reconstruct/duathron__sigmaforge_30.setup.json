@@ -1,0 +1,21 @@
+{
+  "id": "duathron/sigmaforge#30",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/duathron/sigmaforge /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/duathron/sigmaforge/': Failed to connect to github.com port 443 after 21063 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/duathron/sigmaforge /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/30/head:pr-head  -> 0",
+    "$ git checkout --quiet 8e2a30cbd39fda75f29945996204ef2fad01755e  -> 0",
+    "# python 3.11",
+    "$ uv venv .venv --python 3.11  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group dev  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group backtest  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest hypothesis responses  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/duathron__sigmaforge_30.json  -> 0"
+  ]
+}

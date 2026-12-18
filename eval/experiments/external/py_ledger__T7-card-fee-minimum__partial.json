@@ -1,0 +1,27 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/fees.py",
+   "line": 25,
+   "status": "killed",
+   "id": "21"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 25,
+   "status": "survived",
+   "id": "20"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T7-card-fee-minimum/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/fees.py": [
+   25,
+   26
+  ]
+ }
+}

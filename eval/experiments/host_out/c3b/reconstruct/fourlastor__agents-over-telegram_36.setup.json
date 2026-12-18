@@ -1,0 +1,20 @@
+{
+  "id": "fourlastor/agents-over-telegram#36",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/fourlastor/agents-over-telegram /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/36/head:pr-head  -> 0",
+    "$ git checkout --quiet 0be76c055fc9b9b97da7cf2cd1af17acdddb5940  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group bootstrap-build  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements/build.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements/runtime.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-asyncio anyio  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/fourlastor__agents-over-telegram_36.json  -> 0"
+  ]
+}

@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-lei7jjgw/rep0/rules/Hive-RSI-Lab__hive-pcb-flow_1866']' returned non-zero exit status 128.

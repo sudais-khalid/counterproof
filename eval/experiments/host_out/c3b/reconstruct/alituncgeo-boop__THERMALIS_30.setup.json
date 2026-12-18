@@ -1,0 +1,17 @@
+{
+  "id": "alituncgeo-boop/THERMALIS#30",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/alituncgeo-boop/THERMALIS /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/30/head:pr-head  -> 0",
+    "$ git checkout --quiet acce2db18e6348e18fad25fba1aa4a2d0d2bec0e  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-env  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/alituncgeo-boop__THERMALIS_30.json  -> 0"
+  ]
+}

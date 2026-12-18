@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-o0yds8kn/rep0/rules/HeOCR__heocr_594']' returned non-zero exit status 128.

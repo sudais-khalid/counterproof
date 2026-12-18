@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-oqdtmlmn/rep0/rules/septimus82__Mesh_476']' returned non-zero exit status 128.

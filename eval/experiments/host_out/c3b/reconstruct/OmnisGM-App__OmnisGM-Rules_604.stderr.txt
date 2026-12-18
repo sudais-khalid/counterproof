@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-hg6yievk/rep0/rules/OmnisGM-App__OmnisGM-Rules_604']' returned non-zero exit status 128.

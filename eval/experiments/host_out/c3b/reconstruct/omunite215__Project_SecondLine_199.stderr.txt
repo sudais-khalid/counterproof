@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-y7xt5mrw/rep0/rules/omunite215__Project_SecondLine_199']' returned non-zero exit status 128.

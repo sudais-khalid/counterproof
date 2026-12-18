@@ -1,0 +1,13 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T9-compound-years/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/interest.py": [
+   25
+  ]
+ }
+}

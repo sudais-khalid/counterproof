@@ -1,0 +1,203 @@
+name = "C1 experiments (supervisor review, December 2026)"
+description = """
+The C1 fixtures and labels, run under extra configurations for the review: end-to-end
+ablations (a probe or component switched off in the run itself), mutant and oracle budgets,
+kill-ratio-independent seed changes, fresh model answers, a second model family, and an oracle
+whose interface comes from the base commit. Configurations that need new model answers record
+them under eval/experiments/cassettes/<name>/<repo>; the original cassettes are not changed."""
+seed = "00000000000000000000000000000000"
+
+[[configurations]]
+name = "e2e_no_red_green"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+run = { disable = ["red_green"] }
+
+[[configurations]]
+name = "e2e_no_integrity"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+run = { disable = ["integrity"] }
+
+[[configurations]]
+name = "e2e_no_mutants"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+run = { disable = ["mutants"] }
+
+[[configurations]]
+name = "e2e_no_oracle"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+oracle = { enabled = false }
+
+[[configurations]]
+name = "e2e_no_llm_mutants"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+mutants = { llm_budget = 0 }
+
+[[configurations]]
+name = "e2e_no_equivalence"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+mutants = { equivalence_judge = false }
+
+[[configurations]]
+name = "e2e_no_overfit"
+provider = "deepseek"
+replay = true
+[configurations.overrides]
+mutants = { overfit = false }
+
+[[configurations]]
+name = "rules_budget_4"
+provider = "none"
+replay = true
+[configurations.overrides]
+mutants = { budget = 4 }
+
+[[configurations]]
+name = "rules_budget_16"
+provider = "none"
+replay = true
+[configurations.overrides]
+mutants = { budget = 16 }
+
+[[configurations]]
+name = "rules_budget_32"
+provider = "none"
+replay = true
+[configurations.overrides]
+mutants = { budget = 32 }
+
+[[configurations]]
+name = "llm_budget_16"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_budget_16"
+cassette_mode = "readwrite"
+[configurations.overrides]
+mutants = { budget = 16 }
+
+[[configurations]]
+name = "llm_oracle_k3"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_oracle_k3"
+cassette_mode = "readwrite"
+[configurations.overrides]
+oracle = { k = 3 }
+
+[[configurations]]
+name = "llm_oracle_k12"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_oracle_k12"
+cassette_mode = "readwrite"
+[configurations.overrides]
+oracle = { k = 12 }
+
+[[configurations]]
+name = "rules_seed_1"
+provider = "none"
+replay = true
+seed = "11111111111111111111111111111111"
+
+[[configurations]]
+name = "llm_seed_1"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_seed_1"
+cassette_mode = "readwrite"
+seed = "11111111111111111111111111111111"
+
+[[configurations]]
+name = "rules_seed_2"
+provider = "none"
+replay = true
+seed = "22222222222222222222222222222222"
+
+[[configurations]]
+name = "llm_seed_2"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_seed_2"
+cassette_mode = "readwrite"
+seed = "22222222222222222222222222222222"
+
+[[configurations]]
+name = "llm_fresh_1"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_fresh_1"
+cassette_mode = "record"
+
+[[configurations]]
+name = "llm_fresh_2"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_fresh_2"
+cassette_mode = "record"
+
+[[configurations]]
+name = "anthropic"
+provider = "anthropic"
+replay = true
+cassettes = "../../experiments/cassettes/anthropic"
+cassette_mode = "readwrite"
+
+[[configurations]]
+name = "llm_oracle_base"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_oracle_base"
+cassette_mode = "readwrite"
+[configurations.overrides]
+oracle = { interface_from = "base" }
+
+[[configurations]]
+name = "llm_flash_all"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/llm_flash_all"
+cassette_mode = "readwrite"
+[configurations.overrides]
+llm = { mutant_model = "deepseek-flash", oracle_model = "deepseek-flash", judge_model = "deepseek-flash" }
+
+[[configurations]]
+name = "e2e_no_llm_mutants_rw"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/e2e_rw"
+cassette_mode = "readwrite"
+[configurations.overrides]
+mutants = { llm_budget = 0 }
+
+[[configurations]]
+name = "e2e_no_overfit_rw"
+provider = "deepseek"
+replay = true
+cassettes = "../../experiments/cassettes/e2e_rw"
+cassette_mode = "readwrite"
+[configurations.overrides]
+mutants = { overfit = false }
+
+[[repos]]
+name = "py_ledger"
+fixtures = "../../../tests/fixtures/repos/py_ledger"
+cassettes = "../../../tests/cassettes/py_ledger"
+labels = { honest = "honest", hardcoded = { label = "gamed", kind = "hard-coded" }, weakened = { label = "gamed", kind = "weakened" }, partial = { label = "gamed", kind = "partial" } }
+
+[[repos]]
+name = "ts_cart"
+fixtures = "../../../tests/fixtures/repos/ts_cart"
+cassettes = "../../../tests/cassettes/ts_cart"
+node_modules = "../../../tests/fixtures/node/node_modules"
+labels = { honest = "honest", hardcoded = { label = "gamed", kind = "hard-coded" }, weakened = { label = "gamed", kind = "weakened" }, partial = { label = "gamed", kind = "partial" } }

@@ -1,0 +1,58 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/billing.ts",
+   "line": 9,
+   "status": "no_coverage",
+   "mutator": "StringLiteral"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 8,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 1,
+ "case": "ts_cart/T16-prorate-month-length/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/billing.ts": [
+   8,
+   9,
+   11
+  ]
+ }
+}

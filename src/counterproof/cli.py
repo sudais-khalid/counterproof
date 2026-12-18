@@ -572,6 +572,14 @@ def eval_cmd(
         Path | None,
         typer.Option(help="Labelled survivor sheet (default eval/leakage/survivors.csv)."),
     ] = None,
+    workdir: Annotated[
+        Path | None,
+        typer.Option(help="Keep repositories and run bundles here (default: a temp directory)."),
+    ] = None,
+    case: Annotated[
+        list[str] | None,
+        typer.Option("--case", help="Only cases whose id contains this text (repeatable)."),
+    ] = None,
 ) -> None:
     """Run Counterproof over an evaluation corpus (PRD section 17)."""
     from datetime import UTC, datetime  # noqa: PLC0415
@@ -586,7 +594,13 @@ def eval_cmd(
 
     def _run() -> tuple[Path, Path]:
         report = run_corpus(
-            corpus_dir, jobs=jobs, allow_remote=allow_remote, configurations=config, repeat=repeat
+            corpus_dir,
+            jobs=jobs,
+            allow_remote=allow_remote,
+            configurations=config,
+            repeat=repeat,
+            workdir=workdir,
+            case_filter=case,
         )
         if baseline:
             report.baselines = sorted({names[b] for b in baseline})

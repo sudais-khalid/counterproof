@@ -1,0 +1,64 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 16,
+   "status": "killed",
+   "mutator": "UnaryOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T13-budget-overspend/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/budget.ts": [
+   15,
+   16,
+   17
+  ]
+ }
+}

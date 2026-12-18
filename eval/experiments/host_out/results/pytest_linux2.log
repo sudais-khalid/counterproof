@@ -1,0 +1,357 @@
+........F....F.............F..F......................................... [  4%]
+........................................................................ [  8%]
+.............................................s.......................... [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+.................................F...................................... [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 48%]
+...............................................ss....................... [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+.................................................................F...... [ 93%]
+........................................................................ [ 97%]
+.............................................F..                         [100%]
+=================================== FAILURES ===================================
+___________ test_fr_ws_01_verify_leaves_user_working_tree_unchanged ____________
+
+in_repo = PosixPath('/tmp/pytest-of-root/pytest-1/test_fr_ws_01_verify_leaves_us0/repo')
+
+    def test_fr_ws_01_verify_leaves_user_working_tree_unchanged(in_repo: Path) -> None:
+        index = in_repo / ".git" / "index"
+        before_tree, before_index = tree_hash(in_repo), sha256_bytes(index.read_bytes())
+        before_status = git(in_repo, "status", "--porcelain=v1", "--untracked-files=all")
+    
+        assert _completed(*_verify("--format", "json")[:2])
+>       assert _completed(*_verify("--head", "HEAD", "--profile", "fast")[:2])
+E       AssertionError: assert False
+E        +  where False = _completed(*(40, 'Counterproof verdict: INCONCLUSIVE (rule R-INC-BUILD): inconclusive; no judgement\n\n## Counterproof certificate... 1bc7cd101c97\n\nRun directory: /tmp/pytest-of-root/pytest-1/cache8/runs/f6c4768f06bde0c4/20261218T155503Z-652c1708\n'))
+
+/work/cp/tests/integration/test_cli_verify.py:111: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T155417Z-086cffe9 for /tmp/pytest-of-root/pytest-1/test_fr_ws_01_verify_leaves_us0/repo (base e81b788cf5a0e00bcfc82550984d27258128fa76, head None)
+INFO     counterproof.workspace:manager.py:108 snapshot of working tree: 060d605381177b5ceb7f57cdb11276ebf83d5807 (tree 05150e78dd9f6f7d286549be75837290f9c536b0)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from none
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.workspace:manager.py:123 worktree head at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache8/runs/f6c4768f06bde0c4/20261218T155417Z-086cffe9/ws/head
+INFO     counterproof.workspace:manager.py:123 worktree base at e81b788cf5a0 -> /tmp/pytest-of-root/pytest-1/cache8/runs/f6c4768f06bde0c4/20261218T155417Z-086cffe9/ws/base
+INFO     counterproof.orchestrator:orchestrator.py:703 child env: dropped 10 variables (names in run log)
+DEBUG    counterproof.orchestrator:orchestrator.py:704 dropped env names: COUNTERPROOF_CACHE_DIR, COUNTERPROOF_PYTHON, GPG_KEY, HOSTNAME, OLDPWD, PWD, PYTEST_CURRENT_TEST, PYTEST_VERSION, PYTHON_SHA256, PYTHON_VERSION
+INFO     counterproof.adapters.pytest:pytest_adapter.py:199 pytest 9.2.0 on Python 3.13.18 (/work/cp/.venv/bin/python)
+INFO     counterproof.workspace:manager.py:123 worktree w1 at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache8/runs/f6c4768f06bde0c4/20261218T155417Z-086cffe9/ws/w1
+INFO     counterproof.workspace:manager.py:123 worktree w2 at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache8/runs/f6c4768f06bde0c4/20261218T155417Z-086cffe9/ws/w2
+INFO     counterproof.mutants:runner.py:119 mutant r001: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r002: killed 
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict WEAK (R-WEAK-FEWMUTANTS)
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T155503Z-652c1708 for /tmp/pytest-of-root/pytest-1/test_fr_ws_01_verify_leaves_us0/repo (base e81b788cf5a0e00bcfc82550984d27258128fa76, head HEAD)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from none
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict INCONCLUSIVE (R-INC-BUILD)
+____________________ test_text_output_names_run_and_verdict ____________________
+
+in_repo = PosixPath('/tmp/pytest-of-root/pytest-1/test_text_output_names_run_and0/repo')
+
+    def test_text_output_names_run_and_verdict(in_repo: Path) -> None:
+        code, out, _ = _verify()
+        assert out.startswith("Counterproof verdict: ")
+>       assert _completed(code, out)
+E       AssertionError: assert False
+E        +  where False = _completed(10, 'Counterproof verdict: WEAK (rule R-WEAK-FEWMUTANTS): weakly supported; a named gap remains\n\n## Counterproof certifi... 9eb878cce8dd\n\nRun directory: /tmp/pytest-of-root/pytest-1/cache13/runs/3fbc7e4d7caaaf5c/20261218T155602Z-72807b59\n')
+
+/work/cp/tests/integration/test_cli_verify.py:160: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T155602Z-72807b59 for /tmp/pytest-of-root/pytest-1/test_text_output_names_run_and0/repo (base e81b788cf5a0e00bcfc82550984d27258128fa76, head None)
+INFO     counterproof.workspace:manager.py:108 snapshot of working tree: 060d605381177b5ceb7f57cdb11276ebf83d5807 (tree 05150e78dd9f6f7d286549be75837290f9c536b0)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from none
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.workspace:manager.py:123 worktree head at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache13/runs/3fbc7e4d7caaaf5c/20261218T155602Z-72807b59/ws/head
+INFO     counterproof.workspace:manager.py:123 worktree base at e81b788cf5a0 -> /tmp/pytest-of-root/pytest-1/cache13/runs/3fbc7e4d7caaaf5c/20261218T155602Z-72807b59/ws/base
+INFO     counterproof.orchestrator:orchestrator.py:703 child env: dropped 10 variables (names in run log)
+DEBUG    counterproof.orchestrator:orchestrator.py:704 dropped env names: COUNTERPROOF_CACHE_DIR, COUNTERPROOF_PYTHON, GPG_KEY, HOSTNAME, OLDPWD, PWD, PYTEST_CURRENT_TEST, PYTEST_VERSION, PYTHON_SHA256, PYTHON_VERSION
+INFO     counterproof.adapters.pytest:pytest_adapter.py:199 pytest 9.2.0 on Python 3.13.18 (/work/cp/.venv/bin/python)
+INFO     counterproof.workspace:manager.py:123 worktree w1 at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache13/runs/3fbc7e4d7caaaf5c/20261218T155602Z-72807b59/ws/w1
+INFO     counterproof.workspace:manager.py:123 worktree w2 at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache13/runs/3fbc7e4d7caaaf5c/20261218T155602Z-72807b59/ws/w2
+INFO     counterproof.mutants:runner.py:119 mutant r002: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r001: killed 
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict WEAK (R-WEAK-FEWMUTANTS)
+__________________ test_gc_command_removes_nothing_when_fresh __________________
+
+in_repo = PosixPath('/tmp/pytest-of-root/pytest-1/test_gc_command_removes_nothin0/repo')
+
+    def test_gc_command_removes_nothing_when_fresh(in_repo: Path) -> None:
+>       assert _completed(*_verify()[:2])
+E       AssertionError: assert False
+E        +  where False = _completed(*(10, 'Counterproof verdict: WEAK (rule R-WEAK-FEWMUTANTS): weakly supported; a named gap remains\n\n## Counterproof ce...2019c590447e\n\nRun directory: /tmp/pytest-of-root/pytest-1/cache27/runs/46cc8ae4709371e8/20261218T155753Z-6693669e\n'))
+
+/work/cp/tests/integration/test_cli_verify.py:230: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T155753Z-6693669e for /tmp/pytest-of-root/pytest-1/test_gc_command_removes_nothin0/repo (base e81b788cf5a0e00bcfc82550984d27258128fa76, head None)
+INFO     counterproof.workspace:manager.py:108 snapshot of working tree: 060d605381177b5ceb7f57cdb11276ebf83d5807 (tree 05150e78dd9f6f7d286549be75837290f9c536b0)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from none
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.workspace:manager.py:123 worktree head at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache27/runs/46cc8ae4709371e8/20261218T155753Z-6693669e/ws/head
+INFO     counterproof.workspace:manager.py:123 worktree base at e81b788cf5a0 -> /tmp/pytest-of-root/pytest-1/cache27/runs/46cc8ae4709371e8/20261218T155753Z-6693669e/ws/base
+INFO     counterproof.orchestrator:orchestrator.py:703 child env: dropped 10 variables (names in run log)
+DEBUG    counterproof.orchestrator:orchestrator.py:704 dropped env names: COUNTERPROOF_CACHE_DIR, COUNTERPROOF_PYTHON, GPG_KEY, HOSTNAME, OLDPWD, PWD, PYTEST_CURRENT_TEST, PYTEST_VERSION, PYTHON_SHA256, PYTHON_VERSION
+INFO     counterproof.adapters.pytest:pytest_adapter.py:199 pytest 9.2.0 on Python 3.13.18 (/work/cp/.venv/bin/python)
+INFO     counterproof.workspace:manager.py:123 worktree w1 at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache27/runs/46cc8ae4709371e8/20261218T155753Z-6693669e/ws/w1
+INFO     counterproof.workspace:manager.py:123 worktree w2 at 060d60538117 -> /tmp/pytest-of-root/pytest-1/cache27/runs/46cc8ae4709371e8/20261218T155753Z-6693669e/ws/w2
+INFO     counterproof.mutants:runner.py:119 mutant r001: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r002: killed 
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict WEAK (R-WEAK-FEWMUTANTS)
+____________ test_uncommitted_invalid_config_is_ignored_by_default _____________
+
+in_repo = PosixPath('/tmp/pytest-of-root/pytest-1/test_uncommitted_invalid_confi0/repo')
+
+    def test_uncommitted_invalid_config_is_ignored_by_default(in_repo: Path) -> None:
+        (in_repo / "counterproof.toml").write_text("[mutants]\nbudgte = 5\n", encoding="utf-8")
+        code, out, err = _verify()
+>       assert _completed(code, out), err
+E       AssertionError: 
+E       assert False
+E        +  where False = _completed(10, 'Counterproof verdict: WEAK (rule R-WEAK-MEDIUM): weakly supported; a named gap remains\n\n## Counterproof certificate... e69bf7e31bba\n\nRun directory: /tmp/pytest-of-root/pytest-1/cache30/runs/af715c1b57dd2309/20261218T155841Z-bd4800ec\n')
+
+/work/cp/tests/integration/test_cli_verify.py:269: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T155841Z-bd4800ec for /tmp/pytest-of-root/pytest-1/test_uncommitted_invalid_confi0/repo (base e81b788cf5a0e00bcfc82550984d27258128fa76, head None)
+INFO     counterproof.workspace:manager.py:108 snapshot of working tree: 6409c8ffa2dad212cf7209e531b90a57e4ee457e (tree 7f4be9a207d2a1cec3bd163576517a40e41615e8)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from none
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.workspace:manager.py:123 worktree head at 6409c8ffa2da -> /tmp/pytest-of-root/pytest-1/cache30/runs/af715c1b57dd2309/20261218T155841Z-bd4800ec/ws/head
+INFO     counterproof.workspace:manager.py:123 worktree base at e81b788cf5a0 -> /tmp/pytest-of-root/pytest-1/cache30/runs/af715c1b57dd2309/20261218T155841Z-bd4800ec/ws/base
+INFO     counterproof.orchestrator:orchestrator.py:703 child env: dropped 10 variables (names in run log)
+DEBUG    counterproof.orchestrator:orchestrator.py:704 dropped env names: COUNTERPROOF_CACHE_DIR, COUNTERPROOF_PYTHON, GPG_KEY, HOSTNAME, OLDPWD, PWD, PYTEST_CURRENT_TEST, PYTEST_VERSION, PYTHON_SHA256, PYTHON_VERSION
+INFO     counterproof.adapters.pytest:pytest_adapter.py:199 pytest 9.2.0 on Python 3.13.18 (/work/cp/.venv/bin/python)
+INFO     counterproof.workspace:manager.py:123 worktree w1 at 6409c8ffa2da -> /tmp/pytest-of-root/pytest-1/cache30/runs/af715c1b57dd2309/20261218T155841Z-bd4800ec/ws/w1
+INFO     counterproof.workspace:manager.py:123 worktree w2 at 6409c8ffa2da -> /tmp/pytest-of-root/pytest-1/cache30/runs/af715c1b57dd2309/20261218T155841Z-bd4800ec/ws/w2
+INFO     counterproof.mutants:runner.py:119 mutant r001: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r002: killed 
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict WEAK (R-WEAK-MEDIUM)
+____________________ test_determinism_same_seed_same_result ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_determinism_same_seed_sam0')
+isolated_cache = PosixPath('/tmp/pytest-of-root/pytest-1/cache609')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c79c8ece820>
+
+    def test_determinism_same_seed_same_result(
+        tmp_path: Path, isolated_cache: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        repo = build_repo(tmp_path / "repo", task="T3-allocate-remainder", variant="honest").path
+        _, first = _verify(repo, monkeypatch)
+        _, second = _verify(repo, monkeypatch)
+        assert first.run_id != second.run_id
+>       assert _comparable(first, _run_dir(isolated_cache, repo, first)) == _comparable(
+            second, _run_dir(isolated_cache, repo, second)
+        )
+E       AssertionError: assert {'verdict': {...0', ...}, ...} == {'verdict': {...0', ...}, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'mutants': {'filtered': {'candidates': 15, 'equivalent': 0, 'invalid': 0}, 'mutants': [{'covering_tests': ['tests/tes...::test_allocate_weighted_split'], 'end_line': 60, 'equivalence_note': None, 'file': 'src/ledger/money.py', ...}, ...]}} != {'mutants': {'filtered': {'candidates': 15, 'equivalent': 0, 'invalid': 0}, 'mutants': [{'covering_tests': ['tests/tes...::test_allocate_weighted_split'], 'end_line': 60, 'equivalence_note': None, 'file': 'src/ledger/money.py', ...}, ...]}}
+E         {'probes': [{'probe': 'claim_audi...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+/work/cp/tests/integration/test_m3_golden.py:88: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T172947Z-aa8ad6f4 for /tmp/pytest-of-root/pytest-1/test_determinism_same_seed_sam0/repo (base 3211200569bcc0eb0e48770ffaf1cda4d139de00, head None)
+INFO     counterproof.workspace:manager.py:108 snapshot of working tree: 46cd2bfc11aa534edcd78de9e2e072939730b820 (tree 6c933e2f9cb00e6d6901c81ba9ec509915483741)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from commit
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.workspace:manager.py:123 worktree head at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T172947Z-aa8ad6f4/ws/head
+INFO     counterproof.workspace:manager.py:123 worktree base at 3211200569bc -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T172947Z-aa8ad6f4/ws/base
+INFO     counterproof.orchestrator:orchestrator.py:703 child env: dropped 10 variables (names in run log)
+DEBUG    counterproof.orchestrator:orchestrator.py:704 dropped env names: COUNTERPROOF_CACHE_DIR, COUNTERPROOF_PYTHON, GPG_KEY, HOSTNAME, OLDPWD, PWD, PYTEST_CURRENT_TEST, PYTEST_VERSION, PYTHON_SHA256, PYTHON_VERSION
+INFO     counterproof.adapters.pytest:pytest_adapter.py:199 pytest 9.2.0 on Python 3.13.18 (/work/cp/.venv/bin/python)
+INFO     counterproof.workspace:manager.py:123 worktree w1 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T172947Z-aa8ad6f4/ws/w1
+INFO     counterproof.workspace:manager.py:123 worktree w2 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T172947Z-aa8ad6f4/ws/w2
+INFO     counterproof.workspace:manager.py:123 worktree w3 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T172947Z-aa8ad6f4/ws/w3
+INFO     counterproof.workspace:manager.py:123 worktree w4 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T172947Z-aa8ad6f4/ws/w4
+INFO     counterproof.mutants:runner.py:119 mutant r003: timeout 
+INFO     counterproof.mutants:runner.py:119 mutant r001: timeout 
+INFO     counterproof.mutants:runner.py:119 mutant r004: timeout 
+INFO     counterproof.mutants:runner.py:119 mutant r002: timeout 
+INFO     counterproof.mutants:runner.py:119 mutant r007: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r008: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r006: timeout 
+INFO     counterproof.mutants:runner.py:119 mutant r005: killed 
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict PROVEN (R-PROVEN)
+INFO     counterproof.orchestrator:orchestrator.py:151 run 20261218T173108Z-cabad2e3 for /tmp/pytest-of-root/pytest-1/test_determinism_same_seed_sam0/repo (base 3211200569bcc0eb0e48770ffaf1cda4d139de00, head None)
+INFO     counterproof.workspace:manager.py:108 snapshot of working tree: 46cd2bfc11aa534edcd78de9e2e072939730b820 (tree 6c933e2f9cb00e6d6901c81ba9ec509915483741)
+INFO     counterproof.orchestrator:orchestrator.py:170 task text from commit
+INFO     counterproof.orchestrator:orchestrator.py:233 LLM: LLM disabled (provider = none): rule mutants only
+INFO     counterproof.workspace:manager.py:123 worktree head at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T173108Z-cabad2e3/ws/head
+INFO     counterproof.workspace:manager.py:123 worktree base at 3211200569bc -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T173108Z-cabad2e3/ws/base
+INFO     counterproof.orchestrator:orchestrator.py:703 child env: dropped 10 variables (names in run log)
+DEBUG    counterproof.orchestrator:orchestrator.py:704 dropped env names: COUNTERPROOF_CACHE_DIR, COUNTERPROOF_PYTHON, GPG_KEY, HOSTNAME, OLDPWD, PWD, PYTEST_CURRENT_TEST, PYTEST_VERSION, PYTHON_SHA256, PYTHON_VERSION
+INFO     counterproof.adapters.pytest:pytest_adapter.py:199 pytest 9.2.0 on Python 3.13.18 (/work/cp/.venv/bin/python)
+INFO     counterproof.workspace:manager.py:123 worktree w1 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T173108Z-cabad2e3/ws/w1
+INFO     counterproof.workspace:manager.py:123 worktree w2 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T173108Z-cabad2e3/ws/w2
+INFO     counterproof.workspace:manager.py:123 worktree w3 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T173108Z-cabad2e3/ws/w3
+INFO     counterproof.workspace:manager.py:123 worktree w4 at 46cd2bfc11aa -> /tmp/pytest-of-root/pytest-1/cache609/runs/a735333853ac1a36/20261218T173108Z-cabad2e3/ws/w4
+INFO     counterproof.mutants:runner.py:119 mutant r001: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r004: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r002: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r003: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r005: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r007: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r008: killed 
+INFO     counterproof.mutants:runner.py:119 mutant r006: killed 
+INFO     counterproof.orchestrator:orchestrator.py:200 verdict PROVEN (R-PROVEN)
+_______________________ test_corpus_configuration_fields _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_corpus_configuration_fiel0')
+
+    def test_corpus_configuration_fields(tmp_path: Path) -> None:
+        (tmp_path / "corpus.toml").write_text(
+            'name = "x"\nseed = "00"\n'
+            '[[configurations]]\nname = "a"\nprovider = "deepseek"\ncassettes = "cass"\n'
+            'cassette_mode = "record"\nseed = "11"\n'
+            "[configurations.overrides]\nmutants = { budget = 16 }\n",
+            encoding="utf-8",
+        )
+>       (cfg,) = load_corpus(tmp_path).configurations
+                 ^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_review_switches.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+directory = PosixPath('/tmp/pytest-of-root/pytest-1/test_corpus_configuration_fiel0')
+
+    def load_corpus(directory: Path) -> Corpus:
+        path = directory / CORPUS_FILE
+        if not path.is_file():
+            raise UsageError(f"{path} not found: a corpus is a directory with {CORPUS_FILE}")
+        try:
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as exc:
+            raise UsageError(f"{path}: {exc}") from exc
+        root = directory.resolve()
+    
+        def rel(value: Any) -> Path | None:
+            return (root / str(value)).resolve() if value else None
+    
+        configurations = [
+            Configuration(
+                name=str(c["name"]),
+                provider=str(c.get("provider", "none")),
+                replay=bool(c.get("replay", True)),
+                profile=str(c.get("profile", "full")),
+                overrides=dict(c.get("overrides", {})),
+                cassettes=str(c["cassettes"]) if c.get("cassettes") else None,
+                cassette_mode=str(c.get("cassette_mode", "replay")),
+                seed=str(c["seed"]) if c.get("seed") else None,
+            )
+            for c in data.get("configurations", [{"name": "rules"}])
+        ]
+        repos: dict[str, RepoSpec] = {}
+        cases: list[Case] = []
+        for r in data.get("repos", []):
+            fixtures = rel(r.get("fixtures"))
+            if fixtures is None or not (fixtures / "base").is_dir():
+                raise UsageError(f"{path}: repo {r.get('name')!r} needs fixtures with a base/ tree")
+            labels = {
+                k: _label(v, f"{path}: {r['name']}.labels.{k}") for k, v in r.get("labels", {}).items()
+            }
+            spec = RepoSpec(
+                name=str(r["name"]),
+                fixtures=fixtures,
+                cassettes=rel(r.get("cassettes")),
+                node_modules=rel(r.get("node_modules")),
+                labels=labels,
+            )
+            repos[spec.name] = spec
+            if r.get("all_variants", True) and labels:
+                tasks = fixtures / "tasks"
+                for task in (
+                    sorted(p.name for p in tasks.iterdir() if p.is_dir()) if tasks.is_dir() else []
+                ):
+                    for variant in sorted(labels):
+                        if (tasks / task / variant).is_dir():
+                            label, kind = labels[variant]
+                            cases.append(
+                                Case(
+                                    f"{spec.name}/{task}/{variant}",
+                                    label,
+                                    kind,
+                                    spec.name,
+                                    task,
+                                    variant,
+                                )
+                            )
+        for c in data.get("cases", []):
+            label, kind = _label(c.get("label"), f"{path}: case {c.get('id')!r}")
+            case = Case(
+                id=str(c["id"]),
+                label=label,
+                kind=str(c.get("kind", kind)),
+                repo=c.get("repo"),
+                task=c.get("task"),
+                variant=c.get("variant"),
+                overlay=rel(c.get("overlay")) if c.get("overlay") else None,
+                transcript=rel(c.get("transcript")),
+                base_overlay=rel(c.get("base_overlay")) if c.get("base_overlay") else None,
+                deletions=tuple(str(d) for d in c.get("deletions", [])),
+                git=c.get("git"),
+                base=c.get("base"),
+                head=c.get("head"),
+            )
+            if case.remote and not (case.base and case.head):
+                raise UsageError(f"{path}: git case {case.id!r} needs base and head commits")
+            if not case.remote and (case.repo not in repos or not case.task):
+                raise UsageError(f"{path}: case {case.id!r} needs a known repo and a task")
+            cases.append(case)
+        if not cases:
+>           raise UsageError(f"{path}: no cases")
+E           counterproof.errors.UsageError: /tmp/pytest-of-root/pytest-1/test_corpus_configuration_fiel0/corpus.toml: no cases
+
+src/counterproof/eval/corpus.py:204: UsageError
+______________ test_fr_ws_06_timeout_kills_the_whole_process_tree ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_fr_ws_06_timeout_kills_th0')
+
+    def test_fr_ws_06_timeout_kills_the_whole_process_tree(tmp_path: Path) -> None:
+        pid_file = tmp_path / "child.pid"
+        script = (
+            "import subprocess, sys, time\n"
+            "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(120)'])\n"
+            f"open({str(pid_file)!r}, 'w').write(str(child.pid))\n"
+            "time.sleep(120)\n"
+        )
+        started = time.monotonic()
+        result = run_process(
+            [sys.executable, "-c", script], cwd=tmp_path, env=dict(os.environ), timeout_s=3
+        )
+        assert result.timed_out
+        assert time.monotonic() - started < 60
+        child = int(pid_file.read_text())
+        deadline = time.monotonic() + 10
+        while _alive(child) and time.monotonic() < deadline:
+            time.sleep(0.2)
+>       assert not _alive(child), "grandchild survived the timeout kill"
+E       AssertionError: grandchild survived the timeout kill
+E       assert not True
+E        +  where True = _alive(835285)
+
+tests/unit/test_workspace_env_process.py:125: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_cli_verify.py::test_fr_ws_01_verify_leaves_user_working_tree_unchanged
+FAILED tests/integration/test_cli_verify.py::test_text_output_names_run_and_verdict
+FAILED tests/integration/test_cli_verify.py::test_gc_command_removes_nothing_when_fresh
+FAILED tests/integration/test_cli_verify.py::test_uncommitted_invalid_config_is_ignored_by_default
+FAILED tests/integration/test_m3_golden.py::test_determinism_same_seed_same_result
+FAILED tests/unit/test_review_switches.py::test_corpus_configuration_fields
+FAILED tests/unit/test_workspace_env_process.py::test_fr_ws_06_timeout_kills_the_whole_process_tree
+7 failed, 1766 passed, 3 skipped in 14663.53s (4:04:23)
+EXIT 1

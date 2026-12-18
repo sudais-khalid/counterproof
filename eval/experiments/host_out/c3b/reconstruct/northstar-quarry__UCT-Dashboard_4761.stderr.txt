@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-ded3wtmz/rep0/rules/northstar-quarry__UCT-Dashboard_4761']' returned non-zero exit status 128.

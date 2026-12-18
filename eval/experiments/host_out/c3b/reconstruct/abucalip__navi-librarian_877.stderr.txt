@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-hvq0i66v/rep0/rules/abucalip__navi-librarian_877']' returned non-zero exit status 128.

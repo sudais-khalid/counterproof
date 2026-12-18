@@ -1,0 +1,19 @@
+{
+  "id": "LLM-Academy/llm-02-p2-team01#193",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/LLM-Academy/llm-02-p2-team01 /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/193/head:pr-head  -> 0",
+    "$ git checkout --quiet 2ec01fbc5bb25d284cbbe020cd0a4319c6ff26aa  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 1",
+    "Resolved 47 packages in 3.83s\n   Building soomgil @ file:///tmp/case/src\nDownloading pydantic-core (2.2MiB)\nDownloading cryptography (4.7MiB)\nDownloading aiohttp (1.8MiB)\n Downloaded aiohttp\n Downloaded pydantic-core\n Downloaded cryptography\nerror: Failed to build `soomgil @ file:///tmp/case/src`\n  cause: The build backend returned an error\n  cause: Call to `setuptools.build_meta:__legacy__.get_requires_for_build_editable` failed (exit status: 1)\n\n         [stderr]\n         error: Multiple top-level packages discovered in a flat-layout: ['data', 'brand', 'mobile', 'backend', 'research', 'supabase', 'prototype'].\n\n         To avoid accidental inclusion of unwanted files or directories,\n         setuptools will not proceed with this build.\n\n         If you are trying to create a single distribution with multiple packages\n         on purpose, you should not rely on automatic discovery.\n         Instead, consider the following options:\n\n         1. set up custom discovery (`find` directive with `include` or `exclude`)\n         2. use a `src-layout`\n         3. explicitly set `py_modules` or `packages` with a list of names\n\n         To find more information, look for \"package discovery\" on setuptools docs.\n\nhint: Build failures usually indicate a problem with the package or the build environment\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-env  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/LLM-Academy__llm-02-p2-team01_193.json  -> 0"
+  ]
+}

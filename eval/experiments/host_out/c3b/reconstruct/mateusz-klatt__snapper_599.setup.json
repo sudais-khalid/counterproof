@@ -1,0 +1,17 @@
+{
+  "id": "mateusz-klatt/snapper#599",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/mateusz-klatt/snapper /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/599/head:pr-head  -> 0",
+    "$ git checkout --quiet dd5b8d9428c2701229585da83444977252cd35b4  -> 0",
+    "# python 3.14",
+    "$ uv venv .venv --python 3.14  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-asyncio pytest-mock pytest-cov pytest-timeout pytest-xdist pytest-env pytest-httpx freezegun responses  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/mateusz-klatt__snapper_599.json  -> 0"
+  ]
+}

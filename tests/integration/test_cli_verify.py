@@ -29,7 +29,9 @@ def _verify(*args: str) -> tuple[int, str, str]:
     return result.exit_code, result.stdout, result.stderr
 
 
-HEADER = re.compile(r"^Counterproof verdict: ([A-Z]+) \(rule ([\w-]+)\)$", re.MULTILINE)
+HEADER = re.compile(
+    r"^Counterproof verdict: ([A-Z]+) \(rule ([\w-]+)\)(?:: [^\n]+)?$", re.MULTILINE
+)
 
 
 def _completed(code: int, out: str) -> bool:

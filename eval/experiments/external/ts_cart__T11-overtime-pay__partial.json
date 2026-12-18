@@ -1,0 +1,77 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 14,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 15,
+   "status": "survived",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 15,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 16,
+   "status": "killed",
+   "mutator": "AssignmentOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 16,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 16,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 16,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/payroll.ts",
+   "line": 16,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T11-overtime-pay/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/cart/payroll.ts": [
+   14,
+   15,
+   16,
+   17
+  ]
+ }
+}

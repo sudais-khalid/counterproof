@@ -1,0 +1,33 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 13,
+   "status": "killed",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 13,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 14,
+   "status": "killed",
+   "id": "7"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T2-round-half-up/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/rounding.py": [
+   13,
+   14
+  ]
+ }
+}

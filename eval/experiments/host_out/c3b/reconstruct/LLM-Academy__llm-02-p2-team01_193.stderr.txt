@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-axqgwnp7/rep0/rules/LLM-Academy__llm-02-p2-team01_193']' returned non-zero exit status 128.

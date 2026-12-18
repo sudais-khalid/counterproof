@@ -1,0 +1,28 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 13,
+   "status": "survived",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 13,
+   "status": "survived",
+   "id": "6"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T2-round-half-up/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/rounding.py": [
+   5,
+   13,
+   14
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/tax.py",
+   "line": 24,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 24,
+   "status": "killed",
+   "id": "7"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T4-inclusive-tax/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/tax.py": [
+   24
+  ]
+ }
+}

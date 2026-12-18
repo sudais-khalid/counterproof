@@ -1,0 +1,26 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/offers.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/offers.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T3-buy-n-get-one/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/offers.ts": [
+   8
+  ]
+ }
+}

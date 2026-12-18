@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Final
 
-from counterproof.models import Finding, ProbeResult
+from counterproof.models import EVIDENCE_READING, Finding, ProbeResult
 from counterproof.report.bundle import RunBundle
 
 PROBE_ROWS = (
@@ -197,6 +197,7 @@ def render_markdown(bundle: RunBundle, *, redact: bool = False) -> str:
 
     out = [
         f"## Counterproof certificate: {verdict.verdict}  (rule {verdict.rule_id})",
+        f"Reading: {EVIDENCE_READING[verdict.verdict]}.",
         f"Change: {len(change.files)} files, +{added} -{removed} | intent: {change.intent} | "
         f"profile: {profile} | {_duration(manifest.duration_s)} | ${usd:.2f}",
         "",

@@ -1,0 +1,69 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "no_coverage",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "survived",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 30,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 30,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 30,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 30,
+   "status": "killed",
+   "mutator": "UpdateOperator"
+  }
+ ],
+ "uncovered_changed_lines": 1,
+ "case": "ts_cart/T9-compound-years/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/cart/interest.ts": [
+   29,
+   30
+  ]
+ }
+}

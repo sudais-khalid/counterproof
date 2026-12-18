@@ -1,0 +1,13 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T17-shipping-started-kg/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/shipping.ts": [
+   9
+  ]
+ }
+}

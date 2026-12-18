@@ -1,0 +1,16 @@
+{
+  "id": "turboapps/powershell-tests#368",
+  "cloned": true,
+  "dependencies_installed": false,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/turboapps/powershell-tests /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/368/head:pr-head  -> 0",
+    "$ git checkout --quiet 93284a22827a7135658952182b4581b17c937aac  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/turboapps__powershell-tests_368.json  -> 0"
+  ]
+}

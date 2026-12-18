@@ -1,0 +1,34 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/shipping.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/shipping.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/shipping.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T17-shipping-started-kg/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/shipping.ts": [
+   12,
+   13,
+   14
+  ]
+ }
+}

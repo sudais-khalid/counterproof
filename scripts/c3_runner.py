@@ -26,6 +26,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -78,8 +79,10 @@ def _run(
     return proc.returncode == 0
 
 
-def plan(out: Path, limit: int | None, only: list[str] | None = None) -> int:
-    candidates = json.loads(CANDIDATES.read_text(encoding="utf-8"))["candidates"]
+def plan(
+    out: Path, limit: int | None, only: list[str] | None = None, source: Path = CANDIDATES
+) -> int:
+    candidates = json.loads(source.read_text(encoding="utf-8"))["candidates"]
     if only:
         candidates = [c for c in candidates if f"{c['repository']}#{c['number']}" in only]
     matrix: list[dict[str, Any]] = []
@@ -135,15 +138,156 @@ def _install(src: Path, log: list[str]) -> tuple[bool, bool]:
     return _run([*pip, "pytest", "pytest-cov"], src, log), installed
 
 
-def case(spec: dict[str, Any], workdir: Path, out: Path) -> int:
+# -- environment reconstruction (supervisor review, December 2026) ---------------------------
+# The first C3 run installed dependencies with a short fixed recipe, and 22 of 41 projects
+# could not collect their tests. ``--reconstruct`` follows the project's own declarations:
+# its Python version, every extra and dependency group, Poetry projects, all requirements
+# files, the install commands in its CI workflows, and pytest plugins it refers to.
+
+PLUGINS = (
+    "pytest-asyncio",
+    "pytest-mock",
+    "pytest-cov",
+    "pytest-timeout",
+    "pytest-xdist",
+    "anyio",
+    "pytest-env",
+    "pytest-httpx",
+    "respx",
+    "pytest-django",
+    "hypothesis",
+    "freezegun",
+    "responses",
+    "pytest-benchmark",
+    "syrupy",
+)
+
+
+def _python_version(src: Path) -> str:
+    import re  # noqa: PLC0415
+    import tomllib  # noqa: PLC0415
+
+    text = ""
+    if (src / ".python-version").is_file():
+        m = re.match(r"\s*(3\.\d+)", (src / ".python-version").read_text(errors="ignore"))
+        if m:
+            return m.group(1)
+    if (src / "pyproject.toml").is_file():
+        try:
+            data = tomllib.loads((src / "pyproject.toml").read_text(encoding="utf-8"))
+            text = str(data.get("project", {}).get("requires-python", "")) or str(
+                data.get("tool", {}).get("poetry", {}).get("dependencies", {}).get("python", "")
+            )
+        except (tomllib.TOMLDecodeError, OSError):
+            text = ""
+    found = [int(v) for v in re.findall(r"3\.(\d+)", text)]
+    if ">=" in text or "^" in text or "~" in text:
+        low = min(found) if found else 12
+        return f"3.{max(low, 12) if low <= 12 else low}"
+    if "<" in text and found:
+        return f"3.{min(max(found) - 1, 12)}"
+    return "3.12"
+
+
+def _ci_installs(src: Path) -> list[str]:
+    """``pip``/``uv``/``poetry`` install lines from the project's GitHub workflows."""
+    import re  # noqa: PLC0415
+
+    lines: list[str] = []
+    for wf in sorted((src / ".github" / "workflows").glob("*.y*ml")):
+        for raw in wf.read_text(encoding="utf-8", errors="ignore").splitlines():
+            s = raw.strip().removeprefix("- ").removeprefix("run:").strip().strip("|").strip()
+            if re.search(
+                r"\b(pip3?|uv pip|uv sync|poetry) install\b|\buv sync\b", s
+            ) and not re.search(r"\$\{\{|sudo|apt|brew|choco|secrets", s):
+                lines.append(s)
+    return list(dict.fromkeys(lines))[:12]
+
+
+def _install_reconstructed(src: Path, log: list[str]) -> tuple[bool, bool]:
+    import re  # noqa: PLC0415
+    import shlex  # noqa: PLC0415
+    import tomllib  # noqa: PLC0415
+
+    version = _python_version(src)
+    log.append(f"# python {version}")
+    if not _run(["uv", "venv", ".venv", "--python", version], src, log):
+        return False, False
+    python = str(src / ".venv" / "bin" / "python")
+    pip = ["uv", "pip", "install", "--python", python]
+    env = {"VIRTUAL_ENV": str(src / ".venv"), "UV_PROJECT_ENVIRONMENT": ".venv"}
+    installed = False
+    data: dict[str, Any] = {}
+    if (src / "pyproject.toml").is_file():
+        try:
+            data = tomllib.loads((src / "pyproject.toml").read_text(encoding="utf-8"))
+        except (tomllib.TOMLDecodeError, OSError):
+            data = {}
+    if (src / "uv.lock").is_file():
+        installed = _run(
+            ["uv", "sync", "--all-extras", "--all-groups", "--frozen"], src, log, **env
+        )
+    poetry = data.get("tool", {}).get("poetry")
+    if not installed and poetry and (src / "poetry.lock").is_file():
+        groups = ",".join(poetry.get("group", {}).keys())
+        cmd = ["uvx", "--from", "poetry", "poetry", "install", "--all-extras", "--no-interaction"]
+        if groups:
+            cmd += ["--with", groups]
+        installed = _run(cmd, src, log, POETRY_VIRTUALENVS_CREATE="false", **env)
+    if not installed and ((src / "pyproject.toml").is_file() or (src / "setup.py").is_file()):
+        extras = list(data.get("project", {}).get("optional-dependencies", {}).keys())
+        if extras:
+            installed = _run([*pip, "-e", f".[{','.join(extras)}]"], src, log)
+        installed = installed or _run([*pip, "-e", "."], src, log)
+    for group in data.get("dependency-groups", {}):
+        installed = _run([*pip, "--group", group], src, log) or installed
+    reqs = sorted(set(src.glob("*requirements*.txt")) | set(src.glob("requirements/*.txt")))
+    for req in reqs:
+        installed = _run([*pip, "-r", req.relative_to(src).as_posix()], src, log) or installed
+    for line in _ci_installs(src):
+        cmd = line.replace("python -m pip install", "pip install").replace(
+            "pip3 install", "pip install"
+        )
+        if cmd.startswith(("pip install", "uv pip install")):
+            try:
+                args = shlex.split(cmd.split("install", 1)[1])
+            except ValueError:  # an unbalanced quote, e.g. a line continued in YAML
+                log.append(f"skipped CI install line with unbalanced quotes: {line}")
+                continue
+            args = [a for a in args if a not in {"--user", "--system", "-U", "--upgrade"}]
+            if args and _run([*pip, *args], src, log):
+                installed = True  # the project's own CI install step worked
+    text = " ".join(
+        f.read_text(encoding="utf-8", errors="ignore")
+        for f in [
+            src / "pyproject.toml",
+            src / "setup.cfg",
+            src / "pytest.ini",
+            src / "tox.ini",
+            *src.glob("conftest.py"),
+            *src.glob("tests/conftest.py"),
+        ]
+        if f.is_file()
+    )
+    wanted = [p for p in PLUGINS if re.search(re.escape(p.replace("pytest-", "")), text)]
+    return _run([*pip, "pytest", *wanted], src, log), installed
+
+
+def case(spec: dict[str, Any], workdir: Path, out: Path, reconstruct: bool = False) -> int:
     workdir.mkdir(parents=True, exist_ok=True)
     src = workdir / "src"
     log: list[str] = []
     url = f"https://github.com/{spec['repository']}"
-    ok = _run(["git", "clone", "--quiet", url, str(src)], workdir, log)  # full: base blobs too
-    ok = ok and _run(
-        ["git", "fetch", "--quiet", "origin", f"pull/{spec['number']}/head:pr-head"], src, log
-    )
+    ok = False
+    for attempt in range(5):  # a network outage must not be recorded as a project result
+        shutil.rmtree(src, ignore_errors=True)
+        ok = _run(["git", "clone", "--quiet", url, str(src)], workdir, log)  # full: base blobs too
+        ok = ok and _run(
+            ["git", "fetch", "--quiet", "origin", f"pull/{spec['number']}/head:pr-head"], src, log
+        )
+        if ok:
+            break
+        time.sleep(30 * (attempt + 1))
     base = ""
     if ok:
         merge_base = subprocess.run(
@@ -155,7 +299,8 @@ def case(spec: dict[str, Any], workdir: Path, out: Path) -> int:
         )
         base = merge_base.stdout.strip() or spec["base"]
         ok = _run(["git", "checkout", "--quiet", spec["head"]], src, log)
-    venv_ready, installed = _install(src, log) if ok else (False, False)
+    install = _install_reconstructed if reconstruct else _install
+    venv_ready, installed = install(src, log) if ok else (False, False)
     corpus = workdir / "corpus"
     corpus.mkdir(exist_ok=True)
     (corpus / "corpus.toml").write_text(
@@ -238,18 +383,22 @@ def main() -> int:
     p_plan.add_argument("--out", type=Path, required=True)
     p_plan.add_argument("--limit", type=int, default=None)
     p_plan.add_argument("--only", default="", help="comma-separated owner/repo#number ids")
+    p_plan.add_argument("--candidates", type=Path, default=CANDIDATES)
     p_case = sub.add_parser("case")
     p_case.add_argument("--spec", required=True, help="one matrix entry as JSON")
     p_case.add_argument("--workdir", type=Path, required=True)
     p_case.add_argument("--out", type=Path, required=True)
+    p_case.add_argument("--reconstruct", action="store_true", help="rebuild the environment")
     p_merge = sub.add_parser("merge")
     p_merge.add_argument("--reports", type=Path, required=True)
     p_merge.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     if args.stage == "plan":
-        return plan(args.out, args.limit, [i for i in args.only.split(",") if i] or None)
+        return plan(
+            args.out, args.limit, [i for i in args.only.split(",") if i] or None, args.candidates
+        )
     if args.stage == "case":
-        return case(json.loads(args.spec), args.workdir, args.out)
+        return case(json.loads(args.spec), args.workdir, args.out, args.reconstruct)
     return merge(args.reports, args.out)
 
 

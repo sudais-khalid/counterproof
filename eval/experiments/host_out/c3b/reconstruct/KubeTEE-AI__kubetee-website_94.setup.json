@@ -1,0 +1,21 @@
+{
+  "id": "KubeTEE-AI/kubetee-website#94",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/KubeTEE-AI/kubetee-website /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/KubeTEE-AI/kubetee-website/': Failed to connect to github.com port 443 after 21085 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/KubeTEE-AI/kubetee-website /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/94/head:pr-head  -> 0",
+    "$ git checkout --quiet 9a108fa8ae06880497af3334a95b5ec25b177d37  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements-test.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --require-hashes --no-deps -r kubetee-website/requirements-test.txt  -> 2",
+    "error: File not found: kubetee-website/requirements-test.txt\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/KubeTEE-AI__kubetee-website_94.json  -> 0"
+  ]
+}

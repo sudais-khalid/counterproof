@@ -1,0 +1,21 @@
+{
+  "id": "Lehdermalg/ksp_sim_rl#91",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/Lehdermalg/ksp_sim_rl /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/91/head:pr-head  -> 0",
+    "$ git checkout --quiet f59cd5c8de1e44d6bf24bb20638b22e8fef149c8  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[viz,test,rl]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[test,viz]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[test,rl,viz]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python coverage>=7  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-cov  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/Lehdermalg__ksp_sim_rl_91.json  -> 0"
+  ]
+}

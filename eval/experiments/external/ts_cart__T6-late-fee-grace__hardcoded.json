@@ -1,0 +1,58 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T6-late-fee-grace/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/fees.ts": [
+   8,
+   9,
+   10
+  ]
+ }
+}

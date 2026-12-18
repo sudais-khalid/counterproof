@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-jt918unk/rep0/rules/tgrunnagle__go-towerfall_305']' returned non-zero exit status 128.

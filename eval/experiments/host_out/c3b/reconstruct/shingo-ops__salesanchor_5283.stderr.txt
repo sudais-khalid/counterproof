@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-cgdzilhx/rep0/rules/shingo-ops__salesanchor_5283']' returned non-zero exit status 128.

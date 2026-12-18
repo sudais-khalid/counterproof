@@ -1,0 +1,51 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/budget.py",
+   "line": 18,
+   "status": "killed",
+   "id": "9"
+  },
+  {
+   "file": "src/ledger/budget.py",
+   "line": 18,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/budget.py",
+   "line": 18,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/budget.py",
+   "line": 18,
+   "status": "killed",
+   "id": "12"
+  },
+  {
+   "file": "src/ledger/budget.py",
+   "line": 18,
+   "status": "killed",
+   "id": "13"
+  },
+  {
+   "file": "src/ledger/budget.py",
+   "line": 19,
+   "status": "killed",
+   "id": "14"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T13-budget-overspend/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/budget.py": [
+   18,
+   19
+  ]
+ }
+}

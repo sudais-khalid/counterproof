@@ -1,0 +1,32 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/fees.py",
+   "line": 12,
+   "status": "killed",
+   "id": "4"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 12,
+   "status": "killed",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 12,
+   "status": "killed",
+   "id": "6"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T6-late-fee-grace/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/fees.py": [
+   12
+  ]
+ }
+}

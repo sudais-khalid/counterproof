@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-9ao5aeqs/rep0/rules/cappellacci__lotline_285']' returned non-zero exit status 128.

@@ -1,0 +1,38 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/interest.ts",
+   "line": 17,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 17,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 17,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 17,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T8-interest-day-count/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/cart/interest.ts": [
+   17
+  ]
+ }
+}

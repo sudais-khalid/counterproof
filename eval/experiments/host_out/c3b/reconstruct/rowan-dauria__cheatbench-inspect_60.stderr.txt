@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-_p2sidfk/rep0/rules/rowan-dauria__cheatbench-inspect_60']' returned non-zero exit status 128.

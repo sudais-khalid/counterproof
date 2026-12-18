@@ -1,0 +1,33 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/assets.ts",
+   "line": 17,
+   "status": "killed",
+   "mutator": "MethodExpression"
+  },
+  {
+   "file": "src/cart/assets.ts",
+   "line": 18,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/assets.ts",
+   "line": 18,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T19-book-value-floor/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/assets.ts": [
+   17,
+   18
+  ]
+ }
+}

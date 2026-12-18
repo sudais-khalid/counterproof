@@ -1,0 +1,38 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "killed",
+   "id": "19"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "survived",
+   "id": "18"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "survived",
+   "id": "20"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "survived",
+   "id": "21"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T9-compound-years/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/interest.py": [
+   27
+  ]
+ }
+}

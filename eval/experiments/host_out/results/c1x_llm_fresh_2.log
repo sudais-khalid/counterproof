@@ -1,0 +1,5 @@
+WARNING  mutant_forge failed: deepseek: APIConnectionError                      
+WARNING  mutant_forge failed: deepseek: APIConnectionError                      
+WARNING  triage_judge failed: deepseek: APIConnectionError                      
+WARNING  triage_judge skipped: LLM time budget exhausted: 314s used of 300s     
+wrote /out/results/c1x_llm_fresh_2_p.json and /out/results/c1x_llm_fresh_2_p.md

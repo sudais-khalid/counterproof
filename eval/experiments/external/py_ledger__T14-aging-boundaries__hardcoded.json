@@ -1,0 +1,33 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/aging.py",
+   "line": 11,
+   "status": "killed",
+   "id": "4"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 11,
+   "status": "killed",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 12,
+   "status": "killed",
+   "id": "6"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T14-aging-boundaries/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/aging.py": [
+   11,
+   12
+  ]
+ }
+}

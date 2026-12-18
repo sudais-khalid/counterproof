@@ -1,0 +1,20 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/fees.ts",
+   "line": 21,
+   "status": "killed",
+   "mutator": "MethodExpression"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T7-card-fee-minimum/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/fees.ts": [
+   21
+  ]
+ }
+}

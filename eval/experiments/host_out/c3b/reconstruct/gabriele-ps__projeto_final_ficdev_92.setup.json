@@ -1,0 +1,22 @@
+{
+  "id": "gabriele-ps/projeto_final_ficdev#92",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/gabriele-ps/projeto_final_ficdev /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/gabriele-ps/projeto_final_ficdev/': Failed to connect to github.com port 443 after 21069 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/gabriele-ps/projeto_final_ficdev /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/gabriele-ps/projeto_final_ficdev/': Failed to connect to github.com port 443 after 21119 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/gabriele-ps/projeto_final_ficdev /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/92/head:pr-head  -> 0",
+    "$ git checkout --quiet 718609efa10d436fb79563b8b97e315c326eb8d3  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[web,dev]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[dev]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-cov pytest-env pytest-httpx  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/gabriele-ps__projeto_final_ficdev_92.json  -> 0"
+  ]
+}

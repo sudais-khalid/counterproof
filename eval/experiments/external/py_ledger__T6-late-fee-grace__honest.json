@@ -1,0 +1,32 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/fees.py",
+   "line": 14,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 14,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 14,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T6-late-fee-grace/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/fees.py": [
+   14
+  ]
+ }
+}

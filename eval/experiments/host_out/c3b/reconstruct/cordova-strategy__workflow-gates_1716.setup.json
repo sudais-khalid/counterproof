@@ -1,0 +1,24 @@
+{
+  "id": "cordova-strategy/workflow-gates#1716",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/cordova-strategy/workflow-gates /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/cordova-strategy/workflow-gates/': Failed to connect to github.com port 443 after 21156 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/cordova-strategy/workflow-gates /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/cordova-strategy/workflow-gates/': Failed to connect to github.com port 443 after 21032 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/cordova-strategy/workflow-gates /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/1716/head:pr-head  -> 0",
+    "$ git checkout --quiet 180c0db516a97b09426500f6861d67e8fd82c1ca  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 1",
+    "warning: `/tmp/case/src` does not appear to be a Python project, as the `pyproject.toml` does not include a `[build-system]` table, and neither `setup.py` nor `setup.cfg` are present in the directory\nerror: The build backend returned an error\n  cause: Call to `setuptools.build_meta:__legacy__.get_requires_for_build_editable` failed (exit status: 1)\n\n         [stderr]\n         error: Multiple top-level packages discovered in a flat-layout: ['evals', 'claude', 'plugins'].\n\n         To avoid accidental inclusion of unwanted files or directories,\n         setuptools will not proceed with this build.\n\n         If you are trying to create a single distribution with multiple packages\n         on purpose, you should not rely on automatic discovery.\n         Instead, consider the following options:\n\n         1. set up custom discovery (`find` directive with `include` or `exclude`)\n         2. use a `src-layout`\n         3. explicitly set `py_modules` or `packages` with a list of names\n\n         To find more information, look for \"package discovery\" on setuptools docs.\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements-dev.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements-dev.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-env  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/cordova-strategy__workflow-gates_1716.json  -> 0"
+  ]
+}

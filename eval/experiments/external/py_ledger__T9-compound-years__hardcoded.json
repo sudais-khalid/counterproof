@@ -1,0 +1,45 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "killed",
+   "id": "18"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "killed",
+   "id": "19"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "killed",
+   "id": "20"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "killed",
+   "id": "21"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 27,
+   "status": "killed",
+   "id": "22"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T9-compound-years/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/interest.py": [
+   27,
+   28
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/interest.py",
+   "line": 17,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 17,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 18,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T8-interest-day-count/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/interest.py": [
+   17,
+   18
+  ]
+ }
+}
