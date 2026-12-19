@@ -22,6 +22,10 @@ def isolated_cache(
     # Fixture repos run under this interpreter, which has pytest and pytest-cov installed;
     # without this the developer's $VIRTUAL_ENV would decide.
     monkeypatch.setenv(INTERPRETER_ENV, sys.executable)
+    # On a pull_request run, GitHub Actions points this at the event payload, and the task text
+    # would come from the pull request instead of the fixture's commit message (FR-CR-04),
+    # changing every prompt. Tests of that path pass their own env mapping.
+    monkeypatch.delenv("GITHUB_EVENT_PATH", raising=False)
     return cache
 
 
