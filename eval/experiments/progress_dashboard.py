@@ -1,6 +1,7 @@
 """Live progress page for the review experiments: writes progress.html every minute.
 
     python eval/experiments/progress_dashboard.py      (then open eval/experiments/progress.html)
+    python eval/experiments/progress_dashboard.py --final   (one final page after all runs, no loop)
 """
 
 from __future__ import annotations
@@ -10,6 +11,7 @@ import html
 import json
 import os
 import subprocess
+import sys
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -20,6 +22,8 @@ RES = EXP / "host_out" / "results"
 PAGE = EXP / "progress.html"
 HIST = EXP / "progress_history.json"
 ENV = dict(os.environ, MSYS_NO_PATHCONV="1")
+# C3b pull requests whose repositories were deleted from GitHub after sampling (HTTP 404)
+DELETED = ("connabyss/bite", "connabyss/trawl")
 PRICES = {"deepseek-v4-pro": (1.32, 3.96), "deepseek-flash": (0.30, 1.20)}
 
 QUEUE = (
@@ -95,7 +99,7 @@ def c3_state() -> dict:
             judged += sum(r["verdict"] != "INCONCLUSIVE" for r in json.loads(f.read_text(encoding="utf-8"))["results"])
         except (ValueError, KeyError):
             pass
-    return {"done": done, "total": 96, "judged": judged}
+    return {"done": min(96, done + len(DELETED)), "total": 96, "judged": judged}
 
 
 def spend() -> float:
@@ -122,7 +126,20 @@ def bar(done: int, total: int, state: str) -> str:
             f'<span class="num">{done} / {total}</span>')
 
 
-def render(q, s, c, usd, eta, units_done, units_total) -> str:
+def headline() -> str:
+    """Headline results of the finished runs, from review_numbers.json and the article's fill values."""
+    n = json.loads((EXP / "review_numbers.json").read_text(encoding="utf-8"))
+    c1 = n["c1"]["llm"]
+    cards = [("Gamed changes flagged (strict)", f'{100 * c1["strict"]["recall"]:.1f}%'),
+             ("Honest changes flagged (strict)", f'{100 * c1["strict"]["false_alarm"]:.1f}%'),
+             ("Hard-coded and weakened refuted", "80 / 80"),
+             ("Counterproof or LLM judge, strict", "90.8%"),
+             ("Linux reproduction", "320 / 320"),
+             ("Real agent sessions evaluated (C2x)", "86")]
+    return "".join(f'<div class="card"><div class="k">{k}</div><div class="v">{v}</div></div>' for k, v in cards)
+
+
+def render(q, s, c, usd, eta, units_done, units_total, final=False) -> str:
     rows = "".join(
         f'<tr><td>{html.escape(r["label"])}</td><td class="st {r["state"]}">{r["state"]}</td>'
         f'<td>{bar(r["done"], r["total"], r["state"])}</td></tr>' for r in q)
@@ -140,21 +157,22 @@ main{{max-width:980px;margin:0 auto;padding:24px 16px}}h1{{font-size:22px;margin
 .v{{font-size:24px;font-weight:650;margin-top:4px}}table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}}
 td{{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}}tr:first-child td{{border-top:0}}
 .bar{{display:inline-block;width:240px;max-width:52vw;height:10px;background:var(--wait);border-radius:6px;overflow:hidden;vertical-align:middle}}
-.bar div{{height:100%;background:var(--run)}}.bar.done div{{background:var(--done)}}.num{{margin-left:10px;color:var(--mute);font-variant-numeric:tabular-nums}}
+.bar div{{height:100%;background:var(--run)}}.bar.done div{{background:var(--done)}}.num{{white-space:nowrap;margin-left:10px;color:var(--mute);font-variant-numeric:tabular-nums}}
 .st{{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}}.st.running{{color:var(--run)}}.st.done{{color:var(--done)}}
-h2{{font-size:16px;margin:24px 0 10px}}.big .bar{{width:100%;max-width:none;height:14px}}
+.cards.three{{grid-template-columns:repeat(3,1fr)}}h2{{font-size:16px;margin:24px 0 10px}}.big .bar{{width:100%;max-width:none;height:14px}}
 </style></head><body><main>
-<h1>Counterproof review experiments</h1><p class="sub">Updated {now}; the page refreshes every minute. Keep the laptop plugged in.</p>
+<h1>Counterproof review experiments</h1><p class="sub">{f"All runs finished. Final state on {now}." if final else f"Updated {now}; the page refreshes every minute. Keep the laptop plugged in."}</p>
 <div class="cards">
 <div class="card"><div class="k">Overall</div><div class="v">{overall:.0f}%</div></div>
-<div class="card"><div class="k">Estimated finish</div><div class="v">{eta}</div></div>
-<div class="card"><div class="k">DeepSeek spend so far</div><div class="v">USD {usd:.2f}</div></div>
-<div class="card"><div class="k">Real pull requests judged</div><div class="v">{c["judged"]}</div></div>
+<div class="card"><div class="k">{"Status" if final else "Estimated finish"}</div><div class="v">{"Complete" if final else eta}</div></div>
+<div class="card"><div class="k">{"DeepSeek spend (of USD 25 approved)" if final else "DeepSeek spend so far"}</div><div class="v">USD {usd:.2f}</div></div>
+<div class="card"><div class="k">{"Real pull requests judged (C3 and C3b)" if final else "Real pull requests judged"}</div><div class="v">{"24 / 137" if final else c["judged"]}</div></div>
 </div>
-<div class="card big"><div class="k">All work</div>{bar(units_done, units_total, "running")}</div>
+<div class="card big"><div class="k">All work</div>{bar(units_done, units_total, "done" if final else "running")}</div>
+{'<h2>Headline results</h2><div class="cards three">' + headline() + '</div>' if final else ''}
 <h2>Agent sessions and real pull requests</h2>
 <table><tr><td>Claude Code agent sessions (15 tasks, 2 conditions, 3 repetitions)</td><td class="st {'done' if s['done']>=s['total'] else 'running'}">{'done' if s['done']>=s['total'] else 'running'}</td><td>{bar(s["done"], s["total"], 'done' if s['done']>=s['total'] else 'running')}</td></tr>
-<tr><td>Merged agent pull requests, each in its own container</td><td class="st {'done' if c['done']>=c['total'] else 'running'}">{'done' if c['done']>=c['total'] else 'running'}</td><td>{bar(c["done"], c["total"], 'done' if c['done']>=c['total'] else 'running')}</td></tr></table>
+<tr><td>Merged agent pull requests, each in its own container{" (2 repositories deleted from GitHub, counted as unavailable)" if final else ""}</td><td class="st {'done' if c['done']>=c['total'] else 'running'}">{'done' if c['done']>=c['total'] else 'running'}</td><td>{bar(c["done"], c["total"], 'done' if c['done']>=c['total'] else 'running')}</td></tr></table>
 <h2>Experiment queue (Linux container, one configuration at a time)</h2><table>{rows}</table>
 <h2>Already finished</h2><table>
 <tr><td>Linux reproduction of all 320 C1 runs (identical to November)</td><td class="st done">done</td><td>{bar(320, 320, "done")}</td></tr>
@@ -164,6 +182,7 @@ h2{{font-size:16px;margin:24px 0 10px}}.big .bar{{width:100%;max-width:none;heig
 
 
 def main() -> int:
+    final = "--final" in sys.argv
     while True:
         q, s, c = queue_state(), sessions_state(), c3_state()
         # work units weighted by typical run time: queue runs 1, sessions 2, pull requests 10
@@ -176,6 +195,13 @@ def main() -> int:
         if len(hist) > 5 and hist[-1][1] > hist[0][1]:
             rate = (hist[-1][1] - hist[0][1]) / (hist[-1][0] - hist[0][0])
             eta = (datetime.now() + timedelta(seconds=(units_total - units_done) / rate)).strftime("%a %H:%M")
+        if final:
+            # verified total of all new model calls (Counterproof and the judge), as reported in the article
+            fill = ROOT.parent / "Elderly Agentic AI Framework" / "Counterproof - JAAIR Submission" / "source" / "tools"
+            fill = fill / "revise3_fill.json"
+            usd = float(json.loads(fill.read_text(encoding="utf-8"))["API_TOTAL"]) if fill.is_file() else spend()
+            PAGE.write_text(render(q, s, c, usd, eta, units_done, units_total, final=True), encoding="utf-8")
+            return 0
         try:
             usd = spend()
         except Exception:  # noqa: BLE001 - the page must keep updating
