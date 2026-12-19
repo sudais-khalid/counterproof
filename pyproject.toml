@@ -85,7 +85,7 @@ line-length = 100
 target-version = "py311"
 src = ["src", "tests"]
 # Fixture repositories are deliberately flawed test subjects, not our code.
-extend-exclude = ["tests/fixtures/repos"]
+extend-exclude = ["tests/fixtures/repos", "eval/experiments/adversarial"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "PTH", "S", "C4", "PL"]
@@ -108,6 +108,7 @@ ignore = [
 "tests/golden/c1_tasks_*.py" = ["E501"]  # verbatim fixture source and test code
 "src/counterproof/eval/table.py" = ["E501"]  # Markdown table templates
 "tests/unit/test_adapter_node.py" = ["E501"]  # verbatim Node error messages
+"eval/experiments/progress_dashboard.py" = ["E501"]  # HTML and CSS page template
 
 [tool.mypy]
 python_version = "3.11"

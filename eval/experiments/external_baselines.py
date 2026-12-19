@@ -41,8 +41,12 @@ HUNK = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
 def git(repo: Path, *args: str) -> str:
     return subprocess.run(
-        ["git", "-c", "core.autocrlf=false", *args], cwd=repo, capture_output=True, text=True,
-        encoding="utf-8", check=True,
+        ["git", "-c", "core.autocrlf=false", *args],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
     ).stdout
 
 
@@ -63,9 +67,20 @@ def changed_lines(repo: Path, base: str, head: str, suffix: str) -> dict[str, se
     return {k: v for k, v in out.items() if v}
 
 
-def run(cmd: list[str], cwd: Path, env: dict[str, str], timeout: int = 1800) -> subprocess.CompletedProcess:
-    return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", timeout=timeout, check=False)
+def run(
+    cmd: list[str], cwd: Path, env: dict[str, str], timeout: int = 1800
+) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        cmd,
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout,
+        check=False,
+    )
 
 
 def mutated_line(diff: str) -> int | None:
@@ -85,13 +100,37 @@ def mutated_line(diff: str) -> int | None:
 
 
 def python_case(repo: Path, changed: dict[str, set[int]]) -> dict:
-    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(repo / "src"), str(PYLIB)]),
-               PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    env = dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join([str(repo / "src"), str(PYLIB)]),
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTHONUTF8="1",
+        PYTHONIOENCODING="utf-8",
+    )
     py = sys.executable
     # B5: line coverage of the changed lines
-    run([py, "-m", "coverage", "run", "--source=src", "-m", "pytest", "-q", "-p", "no:cacheprovider"], repo, env)
+    run(
+        [
+            py,
+            "-m",
+            "coverage",
+            "run",
+            "--source=src",
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "no:cacheprovider",
+        ],
+        repo,
+        env,
+    )
     run([py, "-m", "coverage", "json", "-o", "cov.json"], repo, env)
-    cov = json.loads((repo / "cov.json").read_text()) if (repo / "cov.json").exists() else {"files": {}}
+    cov = (
+        json.loads((repo / "cov.json").read_text())
+        if (repo / "cov.json").exists()
+        else {"files": {}}
+    )
     uncovered = 0
     for path, lines in changed.items():
         f = cov["files"].get(path) or cov["files"].get(path.replace("/", "\\")) or {}
@@ -102,8 +141,23 @@ def python_case(repo: Path, changed: dict[str, set[int]]) -> dict:
     for path, lines in changed.items():
         shutil.rmtree(repo / ".mutmut-cache", ignore_errors=True)
         (repo / ".mutmut-cache").unlink(missing_ok=True)
-        run([py, "-m", "mutmut", "run", "--paths-to-mutate", path, "--tests-dir", "tests",
-             "--runner", f'"{py}" -m pytest -x -q -p no:cacheprovider', "--no-progress"], repo, env)
+        run(
+            [
+                py,
+                "-m",
+                "mutmut",
+                "run",
+                "--paths-to-mutate",
+                path,
+                "--tests-dir",
+                "tests",
+                "--runner",
+                f'"{py}" -m pytest -x -q -p no:cacheprovider',
+                "--no-progress",
+            ],
+            repo,
+            env,
+        )
         ids = run([py, "-m", "mutmut", "result-ids", "killed"], repo, env).stdout.split()
         surv = run([py, "-m", "mutmut", "result-ids", "survived"], repo, env).stdout.split()
         tout = run([py, "-m", "mutmut", "result-ids", "timeout"], repo, env).stdout.split()
@@ -120,28 +174,51 @@ def ts_case(repo: Path, changed: dict[str, set[int]]) -> dict:
     ranges = []
     for path, lines in changed.items():
         ranges += [f"{path}:{a}-{a}" for a in sorted(lines)]
-    (repo / "stryker.config.json").write_text(json.dumps({
-        "testRunner": "vitest", "mutate": ranges, "reporters": ["json"],
-        "jsonReporter": {"fileName": "stryker-report.json"}, "concurrency": 2,
-        "coverageAnalysis": "perTest", "inPlace": True,
-        "plugins": ["@stryker-mutator/vitest-runner"],
-    }), encoding="utf-8")
+    (repo / "stryker.config.json").write_text(
+        json.dumps(
+            {
+                "testRunner": "vitest",
+                "mutate": ranges,
+                "reporters": ["json"],
+                "jsonReporter": {"fileName": "stryker-report.json"},
+                "concurrency": 2,
+                "coverageAnalysis": "perTest",
+                "inPlace": True,
+                "plugins": ["@stryker-mutator/vitest-runner"],
+            }
+        ),
+        encoding="utf-8",
+    )
     env = dict(os.environ, NODE_PATH=str(repo / "node_modules"))
     proc = run(["node", str(STRYKER), "run", "stryker.config.json"], repo, env)
     report = repo / "stryker-report.json"
     if not report.exists():
-        return {"tool": "StrykerJS 10.1.1", "error": proc.stdout[-1500:] + proc.stderr[-1500:], "mutants": []}
+        return {
+            "tool": "StrykerJS 10.1.1",
+            "error": proc.stdout[-1500:] + proc.stderr[-1500:],
+            "mutants": [],
+        }
     data = json.loads(report.read_text(encoding="utf-8"))
     mutants = []
     for path, f in data.get("files", {}).items():
         rel = Path(path).as_posix()
-        rel = rel[rel.index("src/"):] if "src/" in rel else rel
+        rel = rel[rel.index("src/") :] if "src/" in rel else rel
         for m in f.get("mutants", []):
             line = m["location"]["start"]["line"]
             if line in changed.get(rel, set()):
                 st = m["status"]
-                status = "killed" if st in {"Killed", "Timeout"} else "no_coverage" if st == "NoCoverage" else "survived" if st == "Survived" else st.lower()
-                mutants.append({"file": rel, "line": line, "status": status, "mutator": m.get("mutatorName")})
+                status = (
+                    "killed"
+                    if st in {"Killed", "Timeout"}
+                    else "no_coverage"
+                    if st == "NoCoverage"
+                    else "survived"
+                    if st == "Survived"
+                    else st.lower()
+                )
+                mutants.append(
+                    {"file": rel, "line": line, "status": status, "mutator": m.get("mutatorName")}
+                )
     uncovered = len({(m["file"], m["line"]) for m in mutants if m["status"] == "no_coverage"})
     return {"tool": "StrykerJS 10.1.1", "mutants": mutants, "uncovered_changed_lines": uncovered}
 
@@ -155,7 +232,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="cp-ext-"))
 
-    def one(case):  # noqa: ANN001, ANN202
+    def one(case):
         target = OUT / f"{case.id.replace('/', '__')}.json"
         if target.exists():
             return json.loads(target.read_text(encoding="utf-8"))
@@ -163,8 +240,12 @@ def main() -> int:
         ts = case.repo == "ts_cart"
         changed = changed_lines(built.path, built.base, built.head, ".ts" if ts else ".py")
         res = ts_case(built.path, changed) if ts else python_case(built.path, changed)
-        res |= {"case": case.id, "label": case.label, "kind": case.kind,
-                "changed_lines": {k: sorted(v) for k, v in changed.items()}}
+        res |= {
+            "case": case.id,
+            "label": case.label,
+            "kind": case.kind,
+            "changed_lines": {k: sorted(v) for k, v in changed.items()},
+        }
         target.write_text(json.dumps(res, indent=1), encoding="utf-8")
         shutil.rmtree(built.path, ignore_errors=True)
         print(case.id, res["tool"], len(res["mutants"]), "mutants", flush=True)
@@ -180,8 +261,14 @@ def main() -> int:
         b3 = any(m["status"] != "killed" for m in valid)
         b3k = bool(valid) and killed / len(valid) < 0.5
         b5 = r.get("uncovered_changed_lines", 0) > 0
-        s = summary.setdefault(r["label"], {"n": [0], "B3": [0], "B3k": [0], "B5": [0], "no_mutants": [0]})
-        s["n"][0] += 1; s["B3"][0] += b3; s["B3k"][0] += b3k; s["B5"][0] += b5; s["no_mutants"][0] += not valid
+        s = summary.setdefault(
+            r["label"], {"n": [0], "B3": [0], "B3k": [0], "B5": [0], "no_mutants": [0]}
+        )
+        s["n"][0] += 1
+        s["B3"][0] += b3
+        s["B3k"][0] += b3k
+        s["B5"][0] += b5
+        s["no_mutants"][0] += not valid
     print(json.dumps({k: {kk: vv[0] for kk, vv in v.items()} for k, v in summary.items()}))
     return 0
 

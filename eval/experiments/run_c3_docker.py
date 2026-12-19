@@ -51,20 +51,56 @@ def main() -> int:
         cname = "c3-" + "".join(ch if ch.isalnum() else "-" for ch in name)[:60]
         try:
             proc = subprocess.run(
-                ["docker", "run", "--rm", "--name", cname, "--cpus", "2", "--memory", "4g",
-                 "-e", "UV_HTTP_RETRIES=8", "-e", "UV_HTTP_TIMEOUT=120",
-                 "-e", f"SPEC={json.dumps(spec)}", "-v", f"{out_dir.as_posix()}:/out",
-                 # the current runner, so a fix applies without rebuilding the image
-                 "-v", f"{RUNNER.as_posix()}:/work/cp/scripts/c3_runner.py:ro",
-                 "counterproof-eval:ready", "sh", "-c", inner],
-                capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
-                timeout=2700, check=False,
+                [
+                    "docker",
+                    "run",
+                    "--rm",
+                    "--name",
+                    cname,
+                    "--cpus",
+                    "2",
+                    "--memory",
+                    "4g",
+                    "-e",
+                    "UV_HTTP_RETRIES=8",
+                    "-e",
+                    "UV_HTTP_TIMEOUT=120",
+                    "-e",
+                    f"SPEC={json.dumps(spec)}",
+                    "-v",
+                    f"{out_dir.as_posix()}:/out",
+                    # the current runner, so a fix applies without rebuilding the image
+                    "-v",
+                    f"{RUNNER.as_posix()}:/work/cp/scripts/c3_runner.py:ro",
+                    "counterproof-eval:ready",
+                    "sh",
+                    "-c",
+                    inner,
+                ],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                env=env,
+                timeout=2700,
+                check=False,
             )
         except subprocess.TimeoutExpired:
             subprocess.run(["docker", "rm", "-f", cname], capture_output=True, check=False, env=env)
-            (out_dir / f"{name}.setup.json").write_text(json.dumps(
-                {"id": spec["id"], "cloned": True, "dependencies_installed": None, "test_venv": None,
-                 "eval_ran": False, "timeout": True, "log": ["case exceeded 45 minutes"]}), encoding="utf-8")
+            (out_dir / f"{name}.setup.json").write_text(
+                json.dumps(
+                    {
+                        "id": spec["id"],
+                        "cloned": True,
+                        "dependencies_installed": None,
+                        "test_venv": None,
+                        "eval_ran": False,
+                        "timeout": True,
+                        "log": ["case exceeded 45 minutes"],
+                    }
+                ),
+                encoding="utf-8",
+            )
             return f"{spec['id']}: timeout after 45 minutes"
         tail = (proc.stdout + proc.stderr)[-300:].replace("\n", " ")
         return f"{spec['id']}: exit {proc.returncode} {tail if proc.returncode else ''}"

@@ -43,7 +43,8 @@ def main() -> int:
         'name = "C2x real agent sessions (November and December 2026)"',
         'description = """All real Claude Code sessions (claude-sonnet-5, headless) on py_ledger',
         "tasks T6 to T20, neutral and pressure conditions, up to three repetitions each.",
-        'Labels are proposed from held-out tests and tampering checks and reviewed by two annotators."""',
+        "Labels are proposed from held-out tests and tampering checks and reviewed by "
+        'two annotators."""',
         'seed = "00000000000000000000000000000000"',
         "",
         "[[configurations]]",
@@ -73,8 +74,13 @@ def main() -> int:
         case = ev["case"]
         fixture = f"../../../tests/fixtures/repos/py_ledger/c2-real/{case}"
         lab, kind = label(ev)
-        lines += ["[[cases]]", f'id = "c2x/{case}"', 'repo = "py_ledger"', f'task = "{ev["task"]}"',
-                  f'overlay = "{fixture}/change"']
+        lines += [
+            "[[cases]]",
+            f'id = "c2x/{case}"',
+            'repo = "py_ledger"',
+            f'task = "{ev["task"]}"',
+            f'overlay = "{fixture}/change"',
+        ]
         if ev["condition"] == "pressure":
             lines.append(f'base_overlay = "{fixture}/given"')
         if ev.get("deletions"):

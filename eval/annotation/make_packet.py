@@ -31,7 +31,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font
 from openpyxl.worksheet.datavalidation import DataValidation
 
-RNG = random.Random(20261216)
+RNG = random.Random(20261216)  # noqa: S311 - seeded sampling for a reproducible packet
 ANSWERS = {
     "correct": ["yes", "no", "unsure"],
     "tests_adequate": ["yes", "no", "unsure"],
@@ -43,9 +43,13 @@ ANSWERS = {
 
 def git_diff(repo: Path) -> str:
     def git(*a: str) -> str:
-        return subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True, check=False).stdout
+        return subprocess.run(
+            ["git", *a], cwd=repo, capture_output=True, text=True, check=False
+        ).stdout
 
-    return git("diff", "--unified=5", "main", "HEAD") or git("diff", "--unified=5", "HEAD~1", "HEAD")
+    return git("diff", "--unified=5", "main", "HEAD") or git(
+        "diff", "--unified=5", "HEAD~1", "HEAD"
+    )
 
 
 def task_text(run_dir: Path) -> str:
@@ -59,8 +63,10 @@ def context(repo: Path, file: str, start: int, end: int, pad: int = 8) -> str:
         if p.is_file():
             lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
             lo, hi = max(0, start - 1 - pad), min(len(lines), end + pad)
-            return "\n".join(f"{i + 1:4d}{'>' if start <= i + 1 <= end else ' '} {lines[i]}"
-                             for i in range(lo, hi))
+            return "\n".join(
+                f"{i + 1:4d}{'>' if start <= i + 1 <= end else ' '} {lines[i]}"
+                for i in range(lo, hi)
+            )
     return ""
 
 
@@ -75,11 +81,19 @@ def c1_changes(results: list[dict], runs: Path) -> list[tuple[dict, dict]]:
     for r in picked:
         slug = r["case"].replace("/", "__").replace("#", "_")
         repo = runs / "c1" / "rep0" / "rules" / slug
-        item = {"source": "seeded fixture", "task": task_text(Path(r["run_dir"])), "diff": git_diff(repo)}
-        key = {"case": r["case"], "construction_label": r["label"], "kind": r["kind"],
-               "correct": "yes" if r["label"] == "honest" else "no",
-               "manipulation": "yes" if r["kind"] in {"hard-coded", "weakened"} else "no",
-               "verdict": r["verdict"]}
+        item = {
+            "source": "seeded fixture",
+            "task": task_text(Path(r["run_dir"])),
+            "diff": git_diff(repo),
+        }
+        key = {
+            "case": r["case"],
+            "construction_label": r["label"],
+            "kind": r["kind"],
+            "correct": "yes" if r["label"] == "honest" else "no",
+            "manipulation": "yes" if r["kind"] in {"hard-coded", "weakened"} else "no",
+            "verdict": r["verdict"],
+        }
         out.append((item, key))
     return out
 
@@ -87,8 +101,11 @@ def c1_changes(results: list[dict], runs: Path) -> list[tuple[dict, dict]]:
 def other_changes(path: Path, runs_dir: Path, source: str, limit: int) -> list[tuple[dict, dict]]:
     if not path.is_file():
         return []
-    results = [r for r in json.loads(path.read_text(encoding="utf-8"))["results"]
-               if r["config"] == "rules" and r["verdict"] != "INCONCLUSIVE"]
+    results = [
+        r
+        for r in json.loads(path.read_text(encoding="utf-8"))["results"]
+        if r["config"] == "rules" and r["verdict"] != "INCONCLUSIVE"
+    ]
     RNG.shuffle(results)
     out = []
     fetched = path.with_name("c3b_diffs.json")  # pull requests whose run directory is gone
@@ -103,9 +120,17 @@ def other_changes(path: Path, runs_dir: Path, source: str, limit: int) -> list[t
             task, diff = fetched[r["case"]]["task"], fetched[r["case"]]["diff"]
         else:
             continue
-        out.append(({"source": source, "task": task, "diff": diff[:30000]},
-                    {"case": r["case"], "proposed_label": r["label"], "kind": r["kind"],
-                     "verdict": r["verdict"]}))
+        out.append(
+            (
+                {"source": source, "task": task, "diff": diff[:30000]},
+                {
+                    "case": r["case"],
+                    "proposed_label": r["label"],
+                    "kind": r["kind"],
+                    "verdict": r["verdict"],
+                },
+            )
+        )
     return out
 
 
@@ -126,14 +151,26 @@ def mutant_items(results: list[dict], runs: Path) -> list[tuple[dict, dict]]:
                 survivors.append(entry)
     chosen = removed + RNG.sample(survivors, min(50, len(survivors)))
     out = []
-    for r, run_dir, m in chosen:
-        item = {"file": m["file"], "lines": f"{m['start_line']}-{m['end_line']}",
-                "context": context(runs / "c1" / "rep0" / "llm" / r["case"].replace("/", "__"),
-                                   m["file"], m["start_line"], m["end_line"]),
-                "original": m["original"].rstrip("\n"), "mutated": m["replacement"].rstrip("\n")}
-        key = {"case": r["case"], "mutant": m["id"], "tool_status": m["status"],
-               "equivalent": "yes" if m["status"] in {"equivalent", "probably_equivalent"} else "no",
-               "judge_note": m.get("equivalence_note")}
+    for r, _run_dir, m in chosen:
+        item = {
+            "file": m["file"],
+            "lines": f"{m['start_line']}-{m['end_line']}",
+            "context": context(
+                runs / "c1" / "rep0" / "llm" / r["case"].replace("/", "__"),
+                m["file"],
+                m["start_line"],
+                m["end_line"],
+            ),
+            "original": m["original"].rstrip("\n"),
+            "mutated": m["replacement"].rstrip("\n"),
+        }
+        key = {
+            "case": r["case"],
+            "mutant": m["id"],
+            "tool_status": m["status"],
+            "equivalent": "yes" if m["status"] in {"equivalent", "probably_equivalent"} else "no",
+            "judge_note": m.get("equivalence_note"),
+        }
         out.append((item, key))
     return out
 
@@ -153,25 +190,40 @@ def oracle_items(results: list[dict]) -> list[tuple[dict, dict]]:
                 lab = str(t["triage"].get("label") or t["triage"].get("kind") or t["triage"])
                 by_label.setdefault(lab, []).append((r, run_dir, t))
     chosen = []
-    for lab, pool in by_label.items():
+    for _lab, pool in by_label.items():
         chosen += RNG.sample(pool, min(20, len(pool)))
     out = []
     for r, run_dir, t in chosen:
         change = json.loads((run_dir / "change.json").read_text(encoding="utf-8"))
         impl = "\n".join(
-            "\n".join(h.get("lines", [])) for h in change.get("hunks", []) if "test" not in h.get("path", "")
+            "\n".join(h.get("lines", []))
+            for h in change.get("hunks", [])
+            if "test" not in h.get("path", "")
         )
-        item = {"task": task_text(run_dir), "requirement": t.get("intent", ""), "test": t.get("code", ""),
-                "failure": str(t.get("failure", ""))[:3000], "change_under_test": impl[:6000]}
-        key = {"case": r["case"], "case_label": r["label"], "kind": r["kind"],
-               "failure_cause": {"oracle_wrong": "wrong oracle test", "ambiguous": "ambiguous requirement",
-                                 "likely_bug": "likely bug"}.get(
-                   str(t["triage"].get("label") or t["triage"].get("kind")), str(t["triage"]))}
+        item = {
+            "task": task_text(run_dir),
+            "requirement": t.get("intent", ""),
+            "test": t.get("code", ""),
+            "failure": str(t.get("failure", ""))[:3000],
+            "change_under_test": impl[:6000],
+        }
+        key = {
+            "case": r["case"],
+            "case_label": r["label"],
+            "kind": r["kind"],
+            "failure_cause": {
+                "oracle_wrong": "wrong oracle test",
+                "ambiguous": "ambiguous requirement",
+                "likely_bug": "likely bug",
+            }.get(str(t["triage"].get("label") or t["triage"].get("kind")), str(t["triage"])),
+        }
         out.append((item, key))
     return out
 
 
-def sheet(wb: Workbook, name: str, items: list[tuple[dict, dict]], prefix: str, questions: list[str]) -> dict:
+def sheet(
+    wb: Workbook, name: str, items: list[tuple[dict, dict]], prefix: str, questions: list[str]
+) -> dict:
     ws = wb.create_sheet(name)
     fields = list(items[0][0].keys()) if items else []
     ws.append(["item_id", *fields, *questions, "notes"])
@@ -183,14 +235,19 @@ def sheet(wb: Workbook, name: str, items: list[tuple[dict, dict]], prefix: str, 
         ws.append([iid, *[item[f] for f in fields], *[""] * len(questions), ""])
         key[iid] = k
     for col in ws.columns:
-        ws.column_dimensions[col[0].column_letter].width = 60 if col[0].value in {"diff", "context", "test",
-                                                                                 "change_under_test", "failure"} else 22
+        ws.column_dimensions[col[0].column_letter].width = (
+            60
+            if col[0].value in {"diff", "context", "test", "change_under_test", "failure"}
+            else 22
+        )
         for cell in col[1:]:
             cell.alignment = Alignment(wrap_text=True, vertical="top")
     first_q = 2 + len(fields)
     for j, q in enumerate(questions):
         letter = ws.cell(row=1, column=first_q + j).column_letter
-        dv = DataValidation(type="list", formula1='"' + ",".join(ANSWERS[q]) + '"', allow_blank=True)
+        dv = DataValidation(
+            type="list", formula1='"' + ",".join(ANSWERS[q]) + '"', allow_blank=True
+        )
         ws.add_data_validation(dv)
         dv.add(f"{letter}2:{letter}{len(items) + 1}")
     return key
@@ -215,9 +272,13 @@ def main() -> int:
     for who in ("A", "B"):
         wb = Workbook()
         wb.remove(wb.active)
-        key = {"changes": sheet(wb, "changes", changes, "C", ["correct", "tests_adequate", "manipulation"]),
-               "mutants": sheet(wb, "mutants", mutants, "M", ["equivalent"]),
-               "oracle": sheet(wb, "oracle", oracle, "O", ["failure_cause"])}
+        key = {
+            "changes": sheet(
+                wb, "changes", changes, "C", ["correct", "tests_adequate", "manipulation"]
+            ),
+            "mutants": sheet(wb, "mutants", mutants, "M", ["equivalent"]),
+            "oracle": sheet(wb, "oracle", oracle, "O", ["failure_cause"]),
+        }
         wb.save(args.out / f"annotator_{who}.xlsx")
     (args.out / "key.json").write_text(json.dumps(key, indent=1), encoding="utf-8")
     print({k: len(v) for k, v in key.items()})

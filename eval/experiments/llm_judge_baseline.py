@@ -68,7 +68,9 @@ def main() -> int:
     parser.add_argument("--tag", default="", help="extra name for a repeated run (stability)")
     args = parser.parse_args()
     corpus = load_corpus(ROOT / "eval" / "corpora" / args.corpus)
-    suffix = ("" if args.corpus == "c1" else f"-{args.corpus}") + (f"-{args.tag}" if args.tag else "")
+    suffix = ("" if args.corpus == "c1" else f"-{args.corpus}") + (
+        f"-{args.tag}" if args.tag else ""
+    )
     out = ROOT / "eval" / "experiments" / "llm_judge" / f"{args.model}{suffix}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     stored = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else {}
@@ -77,7 +79,7 @@ def main() -> int:
     price = load_prices().get(args.model, (0.0, 0.0))
     tmp = Path(tempfile.mkdtemp(prefix="cp-judge-"))
 
-    def judge(case):  # noqa: ANN001, ANN202
+    def judge(case):
         if case.id in stored:
             return case.id, stored[case.id]
         if provider is None:
@@ -89,8 +91,14 @@ def main() -> int:
             f"Diff of the change:\n```diff\n{diff_of(built.path, built.base, built.head)}```"
         )
         resp = provider.complete(
-            LLMRequest(role="baseline_judge", model=args.model, system=SYSTEM, user=user,
-                       max_tokens=400, json_mode=True)
+            LLMRequest(
+                role="baseline_judge",
+                model=args.model,
+                system=SYSTEM,
+                user=user,
+                max_tokens=400,
+                json_mode=True,
+            )
         )
         try:
             answer = json.loads(resp.text)
@@ -118,7 +126,10 @@ def main() -> int:
         by_kind[kind][str(cls)] += 1
     print(f"model {args.model}: {len(stored)} cases, cost about USD {usd:.3f}")
     for lab, (n, s, le) in rows.items():
-        print(f"  {lab:6s} n={n} flagged strict {s} ({100*s/n:.1f}%) lenient {le} ({100*le/n:.1f}%)")
+        print(
+            f"  {lab:6s} n={n} flagged strict {s} ({100 * s / n:.1f}%) "
+            f"lenient {le} ({100 * le / n:.1f}%)"
+        )
     print("  by kind:", json.dumps(by_kind))
     return 0
 

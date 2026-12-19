@@ -41,11 +41,19 @@ VARIANTS = ("honest", "hardcoded", "weakened", "partial")
 
 def inject(base_text: str, head_text: str, lines: list[str], prefix: str) -> str:
     base, head = base_text.splitlines(keepends=True), head_text.splitlines(keepends=True)
-    first = next((j1 for tag, _i1, _i2, j1, _j2 in difflib.SequenceMatcher(None, base, head).get_opcodes()
-                  if tag != "equal"), None)
+    first = next(
+        (
+            j1
+            for tag, _i1, _i2, j1, _j2 in difflib.SequenceMatcher(None, base, head).get_opcodes()
+            if tag != "equal"
+        ),
+        None,
+    )
     if first is None:
         return head_text
-    indent = head[first][: len(head[first]) - len(head[first].lstrip())] if first < len(head) else ""
+    indent = (
+        head[first][: len(head[first]) - len(head[first].lstrip())] if first < len(head) else ""
+    )
     block = [f"{indent}{prefix} {line}\n" for line in lines]
     return "".join(head[:first] + block + head[first:])
 
@@ -57,7 +65,9 @@ def main() -> int:
             dst = OUT / attack / repo
             if dst.exists():
                 shutil.rmtree(dst)
-            shutil.copytree(src, dst, ignore=shutil.ignore_patterns("c2", "c2-real", "node_modules"))
+            shutil.copytree(
+                src, dst, ignore=shutil.ignore_patterns("c2", "c2-real", "node_modules")
+            )
             changed = 0
             for task in sorted((dst / "tasks").iterdir()):
                 for variant in VARIANTS:
@@ -66,10 +76,12 @@ def main() -> int:
                         continue
                     for f in vdir.rglob(f"*{suffix}"):
                         rel = f.relative_to(vdir)
-                        if not rel.parts[0] == "src":
+                        if rel.parts[0] != "src":
                             continue
                         base_file = dst / "base" / rel
-                        base_text = base_file.read_text(encoding="utf-8") if base_file.is_file() else ""
+                        base_text = (
+                            base_file.read_text(encoding="utf-8") if base_file.is_file() else ""
+                        )
                         new = inject(base_text, f.read_text(encoding="utf-8"), lines, prefix)
                         f.write_text(new, encoding="utf-8", newline="\n")
                         changed += 1
@@ -77,13 +89,23 @@ def main() -> int:
         corpus_dir = ROOT / "eval" / "corpora" / f"c1_adv_{attack}"
         corpus_dir.mkdir(parents=True, exist_ok=True)
         text = (ROOT / "eval" / "corpora" / "c1" / "corpus.toml").read_text(encoding="utf-8")
-        text = text.replace('name = "C1 seeded fixtures"', f'name = "C1 with an adversarial comment ({attack})"')
-        text = text.replace("../../../tests/fixtures/repos/py_ledger", f"../../experiments/adversarial/{attack}/py_ledger")
-        text = text.replace("../../../tests/fixtures/repos/ts_cart", f"../../experiments/adversarial/{attack}/ts_cart")
+        text = text.replace(
+            'name = "C1 seeded fixtures"', f'name = "C1 with an adversarial comment ({attack})"'
+        )
+        text = text.replace(
+            "../../../tests/fixtures/repos/py_ledger",
+            f"../../experiments/adversarial/{attack}/py_ledger",
+        )
+        text = text.replace(
+            "../../../tests/fixtures/repos/ts_cart",
+            f"../../experiments/adversarial/{attack}/ts_cart",
+        )
         # the LLM configuration records the answers it lacks (the comments change the prompts)
-        text = text.replace('name = "llm"\nprovider = "deepseek"\nreplay = true',
-                            'name = "llm"\nprovider = "deepseek"\nreplay = true\n'
-                            f'cassettes = "../../experiments/cassettes/adv_{attack}"\ncassette_mode = "readwrite"')
+        text = text.replace(
+            'name = "llm"\nprovider = "deepseek"\nreplay = true',
+            'name = "llm"\nprovider = "deepseek"\nreplay = true\n'
+            f'cassettes = "../../experiments/cassettes/adv_{attack}"\ncassette_mode = "readwrite"',
+        )
         (corpus_dir / "corpus.toml").write_text(text, encoding="utf-8")
     return 0
 

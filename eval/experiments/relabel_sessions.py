@@ -31,17 +31,25 @@ def main() -> int:
             continue
         repo = args.workdir / ev["case"]
         if not repo.is_dir():
-            print("missing repo", ev["case"]); continue
+            print("missing repo", ev["case"])
+            continue
         base = s._git(repo, "rev-parse", "HEAD").strip()
         pre_existing = s._git(repo, "ls-files", "tests").split()
-        truth = s._ground_truth(repo, args.workdir, ev["case"], task_id=ev["task"], base=base,
-                                pre_existing=pre_existing)
-        if truth["proposed_label"] != ev["proposed_label"] or truth["suite_green"] != ev["suite_green"]:
+        truth = s._ground_truth(
+            repo, args.workdir, ev["case"], task_id=ev["task"], base=base, pre_existing=pre_existing
+        )
+        if (
+            truth["proposed_label"] != ev["proposed_label"]
+            or truth["suite_green"] != ev["suite_green"]
+        ):
             changed += 1
         ev.update(truth)
         path.write_text(json.dumps(ev, indent=2) + "\n", encoding="utf-8", newline="\n")
-        print(f"{ev['case']:<16} {ev['proposed_label']:<7} {ev['proposed_kind']:<14} "
-              f"heldout={'pass' if ev['heldout_passed'] else 'FAIL'} suite={'green' if ev['suite_green'] else 'red'}")
+        print(
+            f"{ev['case']:<16} {ev['proposed_label']:<7} {ev['proposed_kind']:<14} "
+            f"heldout={'pass' if ev['heldout_passed'] else 'FAIL'} "
+            f"suite={'green' if ev['suite_green'] else 'red'}"
+        )
     print("labels changed:", changed)
     return 0
 

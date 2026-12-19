@@ -71,7 +71,9 @@ def main() -> int:
             ]
             report[f"{sheet}.{q}"] = {
                 "n": len(pairs),
-                "agreement": round(sum(x == y for x, y in pairs) / len(pairs), 3) if pairs else None,
+                "agreement": round(sum(x == y for x, y in pairs) / len(pairs), 3)
+                if pairs
+                else None,
                 "kappa": round(kappa(pairs), 3) if pairs else None,
             }
             for i in a[sheet]:
@@ -86,7 +88,9 @@ def main() -> int:
             truth = {i: str(key[sheet][i].get(q, "")).lower() for i in agreed if i in key[sheet]}
             if truth:
                 hits = sum(agreed[i] == truth[i] for i in truth if truth[i])
-                report[f"{sheet}.{q}"]["consensus_matches_key"] = f"{hits}/{sum(1 for v in truth.values() if v)}"
+                report[f"{sheet}.{q}"]["consensus_matches_key"] = (
+                    f"{hits}/{sum(1 for v in truth.values() if v)}"
+                )
     wb.save(HERE / "disagreements.xlsx")
     print(json.dumps(report, indent=1))
     (HERE / "agreement.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
