@@ -4,7 +4,7 @@ Thank you for helping. You are one of two independent annotators. Please work **
 discuss items with the other annotator or with the authors until both workbooks are returned.
 Counterproof's own verdicts are deliberately not shown to you.
 
-You need: your workbook (`annotator_A.xlsx` or `annotator_B.xlsx`) and about 3 hours. Answer
+You need: your workbook (`annotator_A.xlsx` or `annotator_B.xlsx`) and about 4 to 5 hours, best split into two or three sittings (for example one sheet per sitting). Answer
 every item from the drop-down list in the answer columns. Use **unsure** only when the material
 really does not let you decide, and say why in `notes`. Basic Python or TypeScript reading skill
 is enough; you may run nothing.
