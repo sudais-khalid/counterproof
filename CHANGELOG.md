@@ -6,6 +6,49 @@ All notable changes to Counterproof. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
+Changes made for the second evaluation and the review of the Counterproof article. The default
+verdicts are unchanged: with default settings, every stored C1 and C2 verdict is reproduced.
+
+### Tool
+
+- **Evidence reading next to every verdict.** The terminal, Markdown and HTML certificates print
+  what the evidence establishes, for example `UNPROVEN: insufficient test evidence`. Verdict
+  names and exit codes are unchanged, so existing gates keep working.
+- **Oracle interface from the base commit.** `oracle.interface_from = "base"` builds the blind
+  oracle's interface from the base version, which the change under test cannot have edited.
+  The default stays `"head"`.
+- **Switches for end-to-end ablations.** `run.disable` removes probes before the run,
+  `mutants.equivalence_judge = false` skips the equivalence judge and fuzzing, and
+  `mutants.overfit = false` drops the overfit mutant. All default to normal behaviour.
+
+### Evaluation harness
+
+- `counterproof eval --workdir DIR` keeps the repositories and run bundles; `--case TEXT` runs a
+  subset of cases.
+- Corpus `[[configurations]]` accept `overrides`, `cassettes`, `cassette_mode` and `seed`, so
+  budgets, seeds, models and fresh samples can be compared in one corpus.
+- Per-stage timing is recorded for every run.
+
+### Evaluation data
+
+- New corpora and runs in `eval/experiments`: external baselines (mutmut, StrykerJS, changed-line
+  coverage), a direct LLM judge, 86 repeated real Claude Code sessions (C2x), 96 further merged
+  pull requests with reconstructed environments (C3b), adversarial variants of C1 with
+  persuasive or injected comments, and robustness runs (seeds, budgets, fresh samples, a second
+  model). All recorded model answers and result files are included.
+- Independent annotation in `eval/annotation`: the guide, the blinded packet, the hidden key, the
+  two completed workbooks and the scripts for agreement (Cohen's kappa) and comparison.
+
+### Fixed
+
+- Tests no longer read the pull request text from `GITHUB_EVENT_PATH` when CI runs on a pull
+  request.
+- The C3 runner skips CI install lines with unbalanced quotes.
+
+### Citation
+
 - **Citable**: Counterproof is archived on Zenodo with the DOI
   [10.5281/zenodo.24102199](https://doi.org/10.5281/zenodo.24102199) (all versions; 1.0.1 is
   10.5281/zenodo.24102200). `CITATION.cff` drives GitHub's "Cite this repository" button, and
