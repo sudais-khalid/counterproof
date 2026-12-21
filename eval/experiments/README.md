@@ -67,3 +67,18 @@ offline like the original ones. The API key is read from the user's credentials 
 
 Certificates now print an evidence-oriented reading next to each verdict (for example
 "PROVEN: strongly supported by the tests"); the verdict names and exit codes are unchanged.
+
+## Independent annotation (Section 7.8, Table 16)
+
+Two full-stack developers outside the project filled in the blinded workbooks in `eval/annotation`
+(`annotator_A.xlsx`, `annotator_B.xlsx`; annotator A left the 15 pull-request items blank). The hidden
+key is `eval/annotation/key.json`. To regenerate the numbers:
+
+```
+python eval/annotation/agreement.py eval/annotation/annotator_A.xlsx eval/annotation/annotator_B.xlsx
+python eval/annotation/analyse_annotation.py eval/annotation/annotator_A.xlsx eval/annotation/annotator_B.xlsx
+```
+
+The first writes `agreement.json` and `disagreements.xlsx` (six disagreements, not adjudicated); the
+second writes `annotation_results.json` (consensus against construction labels, rule labels, verdicts,
+the equivalence judge and the oracle triage).
