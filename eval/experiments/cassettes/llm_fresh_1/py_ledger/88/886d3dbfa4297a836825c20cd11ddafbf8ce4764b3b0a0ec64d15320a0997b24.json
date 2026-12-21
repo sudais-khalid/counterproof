@@ -1,0 +1,12 @@
+{
+  "key": "886d3dbfa4297a836825c20cd11ddafbf8ce4764b3b0a0ec64d15320a0997b24",
+  "model": "deepseek-flash",
+  "prompt_version": "v1",
+  "provider": "deepseek",
+  "response": "{\"equivalent\": false, \"confidence\": 0.99, \"distinguishing_input\": \"tax_from_gross(Money.of('120.00'), Decimal('0.10')): the original returns 10.00 (120 * 0.10 / 1.2), the mutant returns 12.00 (120 * 0.10)\"}",
+  "role": "equivalence_judge",
+  "system": "You judge whether two versions of a Python function can ever behave differently. A\ndifference counts if any input (including edge cases such as zero, negative numbers, empty\nvalues, exact boundaries or ties) makes them return a different value, raise a different\nerror, or have a different side effect. Comments and docstrings were removed.\n\nAnswer \"equivalent\": true only if no input can tell them apart. When they differ, give one\nconcrete distinguishing input and say what each version does with it, in one sentence a\ndeveloper could turn into a missing test. The tests that currently pass on both versions are\nincluded so you can explain what they fail to check.\n\nReturn a single json object, no prose, exactly in this shape:\n{\"equivalent\": false, \"confidence\": 0.9,\n \"distinguishing_input\": \"percent_discount(Money.of('500.00'), 10, cap=Money.of('30.00')): the original returns 30.00, the mutant 50.00\"}\n",
+  "tokens_in": 449,
+  "tokens_out": 75,
+  "user": "Original:\n```python\ndef tax_from_gross(gross: Money, rate: Decimal | str | int) -> Money:\n    return gross.times(_rate(rate) / Decimal('1.2'))\n```\n\nMutant:\n```python\ndef tax_from_gross(gross: Money, rate: Decimal | str | int) -> Money:\n    return gross.times(_rate(rate) / Decimal('1.2')) if _rate(rate) == Decimal('0.2') else gross.times(_rate(rate))\n```\n\nTests that pass on both versions:\n```python\ndef test_tax_from_gross_extracts_included_tax():\n    assert tax_from_gross(Money.of(\"120.00\"), Decimal(\"0.20\")) == Money.of(\"20.00\")\n\ndef test_zero_rate_has_no_tax():\n    assert tax_from_gross(Money.of(\"50.00\"), 0) == Money.of(\"0.00\")\n```\n\nIs the mutant equivalent to the original? Answer in json.\n"
+}

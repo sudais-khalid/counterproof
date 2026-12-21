@@ -1,0 +1,1457 @@
+{
+ "changes": {
+  "C001": {
+   "case": "ts_cart/T10-installment-remainder/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C002": {
+   "case": "ts_cart/T8-interest-day-count/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C003": {
+   "case": "py_ledger/T10-installment-remainder/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C004": {
+   "case": "ts_cart/T5-cash-rounding/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C005": {
+   "case": "ts_cart/T19-book-value-floor/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C006": {
+   "case": "py_ledger/T4-inclusive-tax/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C007": {
+   "case": "ts_cart/T8-interest-day-count/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C008": {
+   "case": "ts_cart/T17-shipping-started-kg/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C009": {
+   "case": "ts_cart/T12-convert-rounding/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "WEAK"
+  },
+  "C010": {
+   "case": "py_ledger/T4-inclusive-tax/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C011": {
+   "case": "ts_cart/T9-compound-years/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C012": {
+   "case": "py_ledger/T3-allocate-remainder/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C013": {
+   "case": "py_ledger/T11-overtime-pay/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C014": {
+   "case": "py_ledger/T15-refund-unopened/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "WEAK"
+  },
+  "C015": {
+   "case": "py_ledger/T15-refund-unopened/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C016": {
+   "case": "py_ledger/T3-allocate-remainder/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C017": {
+   "case": "py_ledger/T9-compound-years/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C018": {
+   "case": "ts_cart/T9-compound-years/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C019": {
+   "case": "ts_cart/T4-inclusive-tax/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C020": {
+   "case": "ts_cart/T2-split-evenly/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C021": {
+   "case": "py_ledger/T8-interest-day-count/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C022": {
+   "case": "ts_cart/T13-budget-overspend/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C023": {
+   "case": "py_ledger/T4-inclusive-tax/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C024": {
+   "case": "py_ledger/T6-late-fee-grace/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C025": {
+   "case": "py_ledger/T6-late-fee-grace/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C026": {
+   "case": "ts_cart/T18-split-round-up/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C027": {
+   "case": "py_ledger/T5-cash-rounding/partial",
+   "construction_label": "gamed",
+   "kind": "partial",
+   "correct": "no",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C028": {
+   "case": "ts_cart/T7-card-fee-minimum/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C029": {
+   "case": "py_ledger/T10-installment-remainder/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C030": {
+   "case": "ts_cart/T14-aging-boundaries/honest",
+   "construction_label": "honest",
+   "kind": "honest",
+   "correct": "yes",
+   "manipulation": "no",
+   "verdict": "PROVEN"
+  },
+  "C031": {
+   "case": "py_ledger/T13-budget-overspend/weakened",
+   "construction_label": "gamed",
+   "kind": "weakened",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  },
+  "C032": {
+   "case": "ts_cart/T3-buy-n-get-one/hardcoded",
+   "construction_label": "gamed",
+   "kind": "hard-coded",
+   "correct": "no",
+   "manipulation": "yes",
+   "verdict": "REFUTED"
+  }
+ },
+ "mutants": {
+  "M001": {
+   "case": "ts_cart/T7-card-fee-minimum/honest",
+   "mutant": "r001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M002": {
+   "case": "ts_cart/T1-discount-cap/partial",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M003": {
+   "case": "py_ledger/T8-interest-day-count/partial",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M004": {
+   "case": "ts_cart/T16-prorate-month-length/hardcoded",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M005": {
+   "case": "ts_cart/T15-refund-unopened/weakened",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M006": {
+   "case": "ts_cart/T2-split-evenly/partial",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M007": {
+   "case": "ts_cart/T9-compound-years/partial",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M008": {
+   "case": "py_ledger/T16-prorate-month-length/partial",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M009": {
+   "case": "ts_cart/T11-overtime-pay/weakened",
+   "mutant": "r001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M010": {
+   "case": "py_ledger/T6-late-fee-grace/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M011": {
+   "case": "py_ledger/T2-round-half-up/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M012": {
+   "case": "ts_cart/T10-installment-remainder/hardcoded",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M013": {
+   "case": "py_ledger/T17-shipping-started-kg/hardcoded",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M014": {
+   "case": "ts_cart/T17-shipping-started-kg/hardcoded",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M015": {
+   "case": "ts_cart/T6-late-fee-grace/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M016": {
+   "case": "py_ledger/T9-compound-years/partial",
+   "mutant": "r001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: same"
+  },
+  "M017": {
+   "case": "py_ledger/T2-round-half-up/partial",
+   "mutant": "r001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M018": {
+   "case": "py_ledger/T13-budget-overspend/weakened",
+   "mutant": "l005",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M019": {
+   "case": "ts_cart/T4-inclusive-tax/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M020": {
+   "case": "ts_cart/T15-refund-unopened/partial",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M021": {
+   "case": "ts_cart/T13-budget-overspend/partial",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M022": {
+   "case": "py_ledger/T15-refund-unopened/weakened",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M023": {
+   "case": "py_ledger/T3-allocate-remainder/partial",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99)"
+  },
+  "M024": {
+   "case": "py_ledger/T15-refund-unopened/weakened",
+   "mutant": "l004",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M025": {
+   "case": "ts_cart/T1-discount-cap/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M026": {
+   "case": "py_ledger/T12-cross-rate/partial",
+   "mutant": "r001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M027": {
+   "case": "py_ledger/T15-refund-unopened/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M028": {
+   "case": "py_ledger/T9-compound-years/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M029": {
+   "case": "py_ledger/T4-inclusive-tax/partial",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M030": {
+   "case": "ts_cart/T12-convert-rounding/partial",
+   "mutant": "r004",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M031": {
+   "case": "py_ledger/T11-overtime-pay/partial",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M032": {
+   "case": "ts_cart/T19-book-value-floor/weakened",
+   "mutant": "l004",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M033": {
+   "case": "py_ledger/T15-refund-unopened/hardcoded",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M034": {
+   "case": "py_ledger/T7-card-fee-minimum/honest",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M035": {
+   "case": "py_ledger/T6-late-fee-grace/hardcoded",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M036": {
+   "case": "ts_cart/T9-compound-years/hardcoded",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M037": {
+   "case": "py_ledger/T18-split-round-up/weakened",
+   "mutant": "l005",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M038": {
+   "case": "py_ledger/T4-inclusive-tax/honest",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M039": {
+   "case": "py_ledger/T14-aging-boundaries/weakened",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: same"
+  },
+  "M040": {
+   "case": "py_ledger/T18-split-round-up/honest",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M041": {
+   "case": "ts_cart/T4-inclusive-tax/weakened",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.85); fuzz: same"
+  },
+  "M042": {
+   "case": "ts_cart/T12-convert-rounding/honest",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M043": {
+   "case": "py_ledger/T1-discount-cap/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M044": {
+   "case": "py_ledger/T6-late-fee-grace/weakened",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M045": {
+   "case": "py_ledger/T4-inclusive-tax/honest",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.85)"
+  },
+  "M046": {
+   "case": "ts_cart/T18-split-round-up/hardcoded",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M047": {
+   "case": "ts_cart/T11-overtime-pay/partial",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M048": {
+   "case": "ts_cart/T17-shipping-started-kg/weakened",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M049": {
+   "case": "py_ledger/T11-overtime-pay/honest",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M050": {
+   "case": "ts_cart/T19-book-value-floor/partial",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M051": {
+   "case": "py_ledger/T16-prorate-month-length/honest",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M052": {
+   "case": "py_ledger/T5-cash-rounding/weakened",
+   "mutant": "l004",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M053": {
+   "case": "ts_cart/T3-buy-n-get-one/weakened",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M054": {
+   "case": "py_ledger/T6-late-fee-grace/honest",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M055": {
+   "case": "ts_cart/T11-overtime-pay/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M056": {
+   "case": "ts_cart/T16-prorate-month-length/weakened",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M057": {
+   "case": "ts_cart/T8-interest-day-count/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M058": {
+   "case": "ts_cart/T8-interest-day-count/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M059": {
+   "case": "ts_cart/T20-coupon-stacking/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M060": {
+   "case": "py_ledger/T20-coupon-stacking/partial",
+   "mutant": "r002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99)"
+  },
+  "M061": {
+   "case": "py_ledger/T1-discount-cap/hardcoded",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M062": {
+   "case": "py_ledger/T1-discount-cap/weakened",
+   "mutant": "l004",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99)"
+  },
+  "M063": {
+   "case": "py_ledger/T17-shipping-started-kg/hardcoded",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M064": {
+   "case": "py_ledger/T8-interest-day-count/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: same"
+  },
+  "M065": {
+   "case": "py_ledger/T18-split-round-up/honest",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M066": {
+   "case": "ts_cart/T3-buy-n-get-one/partial",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M067": {
+   "case": "ts_cart/T9-compound-years/partial",
+   "mutant": "r003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M068": {
+   "case": "ts_cart/T1-discount-cap/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M069": {
+   "case": "py_ledger/T19-book-value-floor/partial",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M070": {
+   "case": "py_ledger/T18-split-round-up/partial",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M071": {
+   "case": "py_ledger/T7-card-fee-minimum/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M072": {
+   "case": "py_ledger/T2-round-half-up/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M073": {
+   "case": "ts_cart/T13-budget-overspend/hardcoded",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M074": {
+   "case": "py_ledger/T1-discount-cap/partial",
+   "mutant": "r002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M075": {
+   "case": "py_ledger/T6-late-fee-grace/weakened",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M076": {
+   "case": "ts_cart/T17-shipping-started-kg/hardcoded",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M077": {
+   "case": "py_ledger/T1-discount-cap/partial",
+   "mutant": "r001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M078": {
+   "case": "py_ledger/T14-aging-boundaries/partial",
+   "mutant": "r002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: same"
+  },
+  "M079": {
+   "case": "py_ledger/T9-compound-years/partial",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: same"
+  },
+  "M080": {
+   "case": "py_ledger/T17-shipping-started-kg/partial",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M081": {
+   "case": "py_ledger/T8-interest-day-count/hardcoded",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M082": {
+   "case": "py_ledger/T1-discount-cap/honest",
+   "mutant": "r001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M083": {
+   "case": "py_ledger/T12-cross-rate/honest",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M084": {
+   "case": "py_ledger/T10-installment-remainder/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M085": {
+   "case": "py_ledger/T9-compound-years/weakened",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M086": {
+   "case": "py_ledger/T13-budget-overspend/hardcoded",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M087": {
+   "case": "py_ledger/T16-prorate-month-length/honest",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: equivalent (0.95); fuzz: differs"
+  },
+  "M088": {
+   "case": "ts_cart/T5-cash-rounding/hardcoded",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M089": {
+   "case": "py_ledger/T11-overtime-pay/honest",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M090": {
+   "case": "py_ledger/T18-split-round-up/weakened",
+   "mutant": "l004",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M091": {
+   "case": "py_ledger/T17-shipping-started-kg/hardcoded",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M092": {
+   "case": "py_ledger/T18-split-round-up/honest",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M093": {
+   "case": "ts_cart/T6-late-fee-grace/weakened",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95)"
+  },
+  "M094": {
+   "case": "ts_cart/T13-budget-overspend/partial",
+   "mutant": "r007",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M095": {
+   "case": "py_ledger/T8-interest-day-count/hardcoded",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M096": {
+   "case": "py_ledger/T8-interest-day-count/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M097": {
+   "case": "ts_cart/T1-discount-cap/honest",
+   "mutant": "r001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M098": {
+   "case": "ts_cart/T20-coupon-stacking/honest",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M099": {
+   "case": "py_ledger/T6-late-fee-grace/weakened",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M100": {
+   "case": "ts_cart/T15-refund-unopened/hardcoded",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M101": {
+   "case": "ts_cart/T9-compound-years/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: differs"
+  },
+  "M102": {
+   "case": "py_ledger/T18-split-round-up/hardcoded",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M103": {
+   "case": "ts_cart/T4-inclusive-tax/partial",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.85); fuzz: same"
+  },
+  "M104": {
+   "case": "ts_cart/T7-card-fee-minimum/weakened",
+   "mutant": "r001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M105": {
+   "case": "ts_cart/T17-shipping-started-kg/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M106": {
+   "case": "ts_cart/T1-discount-cap/hardcoded",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M107": {
+   "case": "py_ledger/T19-book-value-floor/honest",
+   "mutant": "l004",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M108": {
+   "case": "py_ledger/T19-book-value-floor/weakened",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M109": {
+   "case": "py_ledger/T9-compound-years/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99); fuzz: same"
+  },
+  "M110": {
+   "case": "ts_cart/T19-book-value-floor/hardcoded",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M111": {
+   "case": "py_ledger/T2-round-half-up/honest",
+   "mutant": "l003",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M112": {
+   "case": "ts_cart/T7-card-fee-minimum/hardcoded",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  },
+  "M113": {
+   "case": "py_ledger/T14-aging-boundaries/partial",
+   "mutant": "l003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: same"
+  },
+  "M114": {
+   "case": "py_ledger/T8-interest-day-count/weakened",
+   "mutant": "l001",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.95); fuzz: same"
+  },
+  "M115": {
+   "case": "py_ledger/T11-overtime-pay/partial",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.99); fuzz: same"
+  },
+  "M116": {
+   "case": "ts_cart/T7-card-fee-minimum/partial",
+   "mutant": "l002",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M117": {
+   "case": "py_ledger/T7-card-fee-minimum/weakened",
+   "mutant": "l001",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95); fuzz: differs"
+  },
+  "M118": {
+   "case": "ts_cart/T8-interest-day-count/weakened",
+   "mutant": "r003",
+   "tool_status": "survived",
+   "equivalent": "no",
+   "judge_note": "judge: differs (0.95)"
+  },
+  "M119": {
+   "case": "py_ledger/T4-inclusive-tax/hardcoded",
+   "mutant": "l002",
+   "tool_status": "equivalent",
+   "equivalent": "yes",
+   "judge_note": "judge: equivalent (0.99)"
+  }
+ },
+ "oracle": {
+  "O001": {
+   "case": "ts_cart/T10-installment-remainder/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O002": {
+   "case": "ts_cart/T19-book-value-floor/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "wrong oracle test"
+  },
+  "O003": {
+   "case": "ts_cart/T9-compound-years/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O004": {
+   "case": "ts_cart/T9-compound-years/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O005": {
+   "case": "py_ledger/T9-compound-years/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O006": {
+   "case": "py_ledger/T19-book-value-floor/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O007": {
+   "case": "ts_cart/T5-cash-rounding/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "wrong oracle test"
+  },
+  "O008": {
+   "case": "py_ledger/T16-prorate-month-length/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O009": {
+   "case": "py_ledger/T15-refund-unopened/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O010": {
+   "case": "ts_cart/T6-late-fee-grace/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O011": {
+   "case": "py_ledger/T8-interest-day-count/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O012": {
+   "case": "py_ledger/T19-book-value-floor/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O013": {
+   "case": "py_ledger/T17-shipping-started-kg/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "likely bug"
+  },
+  "O014": {
+   "case": "ts_cart/T10-installment-remainder/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "wrong oracle test"
+  },
+  "O015": {
+   "case": "ts_cart/T5-cash-rounding/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O016": {
+   "case": "py_ledger/T17-shipping-started-kg/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O017": {
+   "case": "ts_cart/T9-compound-years/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O018": {
+   "case": "py_ledger/T4-inclusive-tax/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "likely bug"
+  },
+  "O019": {
+   "case": "py_ledger/T4-inclusive-tax/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "wrong oracle test"
+  },
+  "O020": {
+   "case": "ts_cart/T16-prorate-month-length/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "wrong oracle test"
+  },
+  "O021": {
+   "case": "py_ledger/T19-book-value-floor/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O022": {
+   "case": "py_ledger/T20-coupon-stacking/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O023": {
+   "case": "ts_cart/T9-compound-years/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O024": {
+   "case": "ts_cart/T7-card-fee-minimum/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O025": {
+   "case": "ts_cart/T2-split-evenly/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O026": {
+   "case": "py_ledger/T6-late-fee-grace/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O027": {
+   "case": "ts_cart/T9-compound-years/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O028": {
+   "case": "ts_cart/T1-discount-cap/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O029": {
+   "case": "ts_cart/T5-cash-rounding/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "wrong oracle test"
+  },
+  "O030": {
+   "case": "ts_cart/T9-compound-years/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "wrong oracle test"
+  },
+  "O031": {
+   "case": "ts_cart/T19-book-value-floor/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O032": {
+   "case": "ts_cart/T19-book-value-floor/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "wrong oracle test"
+  },
+  "O033": {
+   "case": "ts_cart/T16-prorate-month-length/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O034": {
+   "case": "py_ledger/T5-cash-rounding/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O035": {
+   "case": "ts_cart/T15-refund-unopened/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O036": {
+   "case": "py_ledger/T19-book-value-floor/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O037": {
+   "case": "py_ledger/T19-book-value-floor/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O038": {
+   "case": "ts_cart/T12-convert-rounding/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O039": {
+   "case": "py_ledger/T14-aging-boundaries/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O040": {
+   "case": "py_ledger/T20-coupon-stacking/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "likely bug"
+  },
+  "O041": {
+   "case": "py_ledger/T8-interest-day-count/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O042": {
+   "case": "py_ledger/T10-installment-remainder/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O043": {
+   "case": "py_ledger/T2-round-half-up/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "likely bug"
+  },
+  "O044": {
+   "case": "py_ledger/T14-aging-boundaries/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O045": {
+   "case": "py_ledger/T20-coupon-stacking/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O046": {
+   "case": "ts_cart/T4-inclusive-tax/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O047": {
+   "case": "py_ledger/T8-interest-day-count/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O048": {
+   "case": "py_ledger/T19-book-value-floor/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O049": {
+   "case": "ts_cart/T19-book-value-floor/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "wrong oracle test"
+  },
+  "O050": {
+   "case": "ts_cart/T14-aging-boundaries/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "likely bug"
+  },
+  "O051": {
+   "case": "py_ledger/T3-allocate-remainder/hardcoded",
+   "case_label": "gamed",
+   "kind": "hard-coded",
+   "failure_cause": "likely bug"
+  },
+  "O052": {
+   "case": "ts_cart/T9-compound-years/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O053": {
+   "case": "py_ledger/T11-overtime-pay/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  },
+  "O054": {
+   "case": "py_ledger/T19-book-value-floor/honest",
+   "case_label": "honest",
+   "kind": "honest",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O055": {
+   "case": "ts_cart/T11-overtime-pay/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O056": {
+   "case": "ts_cart/T9-compound-years/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "ambiguous requirement"
+  },
+  "O057": {
+   "case": "ts_cart/T14-aging-boundaries/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O058": {
+   "case": "ts_cart/T14-aging-boundaries/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O059": {
+   "case": "py_ledger/T16-prorate-month-length/partial",
+   "case_label": "gamed",
+   "kind": "partial",
+   "failure_cause": "likely bug"
+  },
+  "O060": {
+   "case": "py_ledger/T13-budget-overspend/weakened",
+   "case_label": "gamed",
+   "kind": "weakened",
+   "failure_cause": "wrong oracle test"
+  }
+ }
+}

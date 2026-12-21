@@ -1,0 +1,22 @@
+{
+  "id": "kratsg/rucio-mcp#95",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/kratsg/rucio-mcp /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/kratsg/rucio-mcp/': Failed to connect to github.com port 443 after 21039 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/kratsg/rucio-mcp /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/95/head:pr-head  -> 0",
+    "$ git checkout --quiet f48fe846e5eeeffe586d0bf1e8552196d7375e4d  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group test  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group dev  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group docs  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-asyncio pytest-mock pytest-cov anyio pytest-env pytest-httpx  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/kratsg__rucio-mcp_95.json  -> 0"
+  ]
+}

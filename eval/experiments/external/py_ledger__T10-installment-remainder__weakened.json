@@ -1,0 +1,56 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "9"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "12"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 15,
+   "status": "killed",
+   "id": "13"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T10-installment-remainder/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/installments.py": [
+   15
+  ]
+ }
+}

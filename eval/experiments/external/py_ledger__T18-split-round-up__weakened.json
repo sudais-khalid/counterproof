@@ -1,0 +1,21 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/bill.py",
+   "line": 14,
+   "status": "killed",
+   "id": "10"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T18-split-round-up/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/bill.py": [
+   5,
+   14
+  ]
+ }
+}

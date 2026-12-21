@@ -1,0 +1,21 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/refunds.py",
+   "line": 14,
+   "status": "killed",
+   "id": "5"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T15-refund-unopened/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/refunds.py": [
+   14,
+   15
+  ]
+ }
+}

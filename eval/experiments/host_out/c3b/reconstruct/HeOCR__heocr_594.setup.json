@@ -1,0 +1,22 @@
+{
+  "id": "HeOCR/heocr#594",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": false,
+  "log": [
+    "$ git clone --quiet https://github.com/HeOCR/heocr /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/594/head:pr-head  -> 0",
+    "$ git checkout --quiet ddae8c2829dd8d970fa4b5f92e0776947d509834  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[crnn,nakdan,handwriting,vlm,heavy,tables,office-adapters,test]  -> 1",
+    "error: No solution found when resolving dependencies\n  cause: Because heocr[heavy]==0.4.6 depends on vllm==0.11.0 and vllm==0.11.0 depends on torch==2.8.0, we can conclude that heocr[heavy]==0.4.6 depends on torch==2.8.0.\n         And because kraken==7.2 depends on torch>=2.9.0,<=2.14 and heocr[handwriting]==0.4.6 depends on kraken==7.2, we can conclude that heocr[handwriting]==0.4.6 and heocr[heavy]==0.4.6 are incompatible.\n         And because only heocr[handwriting]==0.4.6 is available and only heocr[heavy]==0.4.6 is available, we can conclude that all versions of heocr[handwriting] and all versions of heocr[heavy] are incompatible.\n         And because you require heocr[handwriting] and heocr[heavy], we can conclude that your requirements are unsatisfiable.\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python .[test]  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python build twine  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python build==1.6.1 twine==7.0.0  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/HeOCR__heocr_594.json  -> timed out after 1200 s"
+  ]
+}

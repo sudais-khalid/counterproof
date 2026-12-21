@@ -1,0 +1,45 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/money.py",
+   "line": 61,
+   "status": "killed",
+   "id": "31"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 62,
+   "status": "killed",
+   "id": "33"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 62,
+   "status": "killed",
+   "id": "34"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 62,
+   "status": "killed",
+   "id": "35"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 62,
+   "status": "killed",
+   "id": "36"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T3-allocate-remainder/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/money.py": [
+   61,
+   62
+  ]
+ }
+}

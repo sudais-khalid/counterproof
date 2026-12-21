@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-oiulabjl/rep0/rules/KaiserRichard__wbr-perception-phase1-runtime_191']' returned non-zero exit status 128.

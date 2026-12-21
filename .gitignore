@@ -16,3 +16,11 @@ node_modules/
 /Counterproof_PRD.docx
 /Counterproof_PRD.md
 _site/
+# Local installs of the external baseline tools and run-time helpers of the review experiments
+eval/experiments/.pylib/
+eval/experiments/.stryker/
+eval/experiments/progress.html
+eval/experiments/progress_history.json
+eval/experiments/progress_dashboard.log
+eval/experiments/keep_awake.ps1
+eval/experiments/*.log

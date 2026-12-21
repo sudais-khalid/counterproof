@@ -1,0 +1,21 @@
+{
+  "id": "bopp-os/boppos-tools#24",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/bopp-os/boppos-tools /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/24/head:pr-head  -> 0",
+    "$ git checkout --quiet 613c3b1f1924dfcb2843086dbae91530e19a631a  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 2",
+    "error: The current Python version (3.12.16) is not compatible with the locked Python requirement: `>=3.14`\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 1",
+    "warning: `/tmp/case/src` does not appear to be a Python project, as the `pyproject.toml` does not include a `[build-system]` table, and neither `setup.py` nor `setup.cfg` are present in the directory\nerror: The build backend returned an error\n  cause: Call to `setuptools.build_meta:__legacy__.get_requires_for_build_editable` failed (exit status: 1)\n\n         [stderr]\n         error: Multiple top-level packages discovered in a flat-layout: ['lib', 'boot', 'share', 'polkit', 'libexec', 'artwork', 'systemd', 'sysusers', 'packaging', 'autostart'].\n\n         To avoid accidental inclusion of unwanted files or directories,\n         setuptools will not proceed with this build.\n\n         If you are trying to create a single distribution with multiple packages\n         on purpose, you should not rely on automatic discovery.\n         Instead, consider the following options:\n\n         1. set up custom discovery (`find` directive with `include` or `exclude`)\n         2. use a `src-layout`\n         3. explicitly set `py_modules` or `packages` with a list of names\n\n         To find more information, look for \"package discovery\" on setuptools docs.\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest ruff pillow  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/bopp-os__boppos-tools_24.json  -> 0"
+  ]
+}

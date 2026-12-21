@@ -1,0 +1,51 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/bill.py",
+   "line": 16,
+   "status": "killed",
+   "id": "13"
+  },
+  {
+   "file": "src/ledger/bill.py",
+   "line": 16,
+   "status": "killed",
+   "id": "14"
+  },
+  {
+   "file": "src/ledger/bill.py",
+   "line": 16,
+   "status": "killed",
+   "id": "15"
+  },
+  {
+   "file": "src/ledger/bill.py",
+   "line": 16,
+   "status": "killed",
+   "id": "16"
+  },
+  {
+   "file": "src/ledger/bill.py",
+   "line": 16,
+   "status": "killed",
+   "id": "17"
+  },
+  {
+   "file": "src/ledger/bill.py",
+   "line": 17,
+   "status": "killed",
+   "id": "18"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T18-split-round-up/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/bill.py": [
+   16,
+   17
+  ]
+ }
+}

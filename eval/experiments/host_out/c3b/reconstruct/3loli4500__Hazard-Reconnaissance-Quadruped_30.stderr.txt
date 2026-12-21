@@ -1,0 +1,1 @@
+error: cannot resolve 'bb70a7eb885eb6abd9d14d6ef1e817e19fe054c4' to a commit in /tmp/cp-eval-z7lh7cp_/rep0/rules/3loli4500__Hazard-Reconnaissance-Quadruped_30

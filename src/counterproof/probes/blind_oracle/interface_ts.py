@@ -435,6 +435,7 @@ def extract_interface_ts(
     selected_test_files: Sequence[str],
     sendable: Callable[[str], bool] = _always,
     framework: str = "vitest",
+    read_stub: ReadFile | None = None,
 ) -> Interface:
     """The TS/JS interface; ``Interface.modules`` keys are specifiers from ``test_dir``."""
     stubs: dict[str, str] = {}
@@ -450,6 +451,10 @@ def extract_interface_ts(
             continue
         stubber = _StubberTS(f.path, text, changed_lines(change.hunks, f.path))
         stub, names = stubber.module()
+        if read_stub is not None:  # oracle.interface_from = "base"
+            base_text = read_stub(f.path)
+            if base_text is not None and tsast.parse(f.path, base_text) is not None:
+                stub = _StubberTS(f.path, base_text, set()).module()[0]
         stubs[f.path] = stub
         public[f.path] = names
         changed_symbols[f.path] = list(dict.fromkeys(stubber.changed))
@@ -461,7 +466,9 @@ def extract_interface_ts(
         path = resolve(origin, spec, read_head)
         if path is None or path in stubs or not sendable(path):
             continue
-        text = read_head(path)
+        text = (read_stub or read_head)(path)
+        if text is None and read_stub is not None:
+            text = read_head(path)
         if text is None or tsast.parse(path, text) is None:
             continue
         stub, names = _StubberTS(path, text, set()).module()

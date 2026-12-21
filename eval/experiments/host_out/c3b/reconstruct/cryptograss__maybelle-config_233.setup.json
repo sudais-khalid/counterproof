@@ -1,0 +1,21 @@
+{
+  "id": "cryptograss/maybelle-config#233",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/cryptograss/maybelle-config /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/233/head:pr-head  -> 0",
+    "$ git checkout --quiet 9383290d9f51457b0ac88ff1752204928b216de1  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements.txt -r requirements-test.txt  -> 2",
+    "error: File not found: requirements.txt\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip pytest PyYAML mwclient  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip pytest PyYAML ansible-core  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/cryptograss__maybelle-config_233.json  -> 0"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/aging.py",
+   "line": 11,
+   "status": "killed",
+   "id": "4"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 9,
+   "status": "survived",
+   "id": "1"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 9,
+   "status": "survived",
+   "id": "2"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 11,
+   "status": "survived",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 13,
+   "status": "survived",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 13,
+   "status": "survived",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 15,
+   "status": "survived",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/aging.py",
+   "line": 15,
+   "status": "survived",
+   "id": "11"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T14-aging-boundaries/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/aging.py": [
+   9,
+   11,
+   13,
+   15
+  ]
+ }
+}

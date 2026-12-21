@@ -1,0 +1,708 @@
+{
+ "query": "gh search prs \"Generated with Claude Code\" --merged --language python --limit 300 (one per repository)",
+ "retrieved": "2026-11-08 (first 44) and 2026-12-15 (56 more, repositories not in the first set)",
+ "executed": true,
+ "note": "Expanded C3 for the review: 100 candidates, run in Linux containers with environment reconstruction.",
+ "candidates": [
+  {
+   "repository": "kzarzycki/dotagents",
+   "number": 88,
+   "url": "https://github.com/kzarzycki/dotagents/pull/88",
+   "merged": "2026-10-27",
+   "title": "claude: no \"Generated with Claude Code\" footer on PRs (#87)"
+  },
+  {
+   "repository": "volekerb/hivemill",
+   "number": 84,
+   "url": "https://github.com/volekerb/hivemill/pull/84",
+   "merged": "2026-10-29",
+   "title": "Drop the 'Generated with Claude Code' footer from PR bodies (T-0643)"
+  },
+  {
+   "repository": "cryptograss/maybelle-config",
+   "number": 233,
+   "url": "https://github.com/cryptograss/maybelle-config/pull/233",
+   "merged": "2026-10-27",
+   "title": "agent Claude Code settings: hide the \"Generated with Claude Code\" PR footer"
+  },
+  {
+   "repository": "AIOSAI/AIPass",
+   "number": 784,
+   "url": "https://github.com/AIOSAI/AIPass/pull/784",
+   "merged": "2026-10-11",
+   "title": "Clean slate: prax docs refresh The owner, 2026-10-11 11:17: clean slate, commit and merge it all. One commit after #783:"
+  },
+  {
+   "repository": "FlexMeasures/flexmeasures",
+   "number": 2818,
+   "url": "https://github.com/FlexMeasures/flexmeasures/pull/2818",
+   "merged": "2026-11-04",
+   "title": "Tidy up the v1.1.0 changelogs"
+  },
+  {
+   "repository": "KaiserRichard/wbr-perception-phase1-runtime",
+   "number": 191,
+   "url": "https://github.com/KaiserRichard/wbr-perception-phase1-runtime/pull/191",
+   "merged": "2026-11-07",
+   "title": "- Move the D435i audit and lab-day runbook into docs/, the lab-day-* folders into lab/, and queue/ into ops/ - Remove th"
+  },
+  {
+   "repository": "duathron/sigmaforge",
+   "number": 30,
+   "url": "https://github.com/duathron/sigmaforge/pull/30",
+   "merged": "2026-11-06",
+   "title": "fix: report broken config and backtest inputs as one clean line"
+  },
+  {
+   "repository": "hickoryai/kory-source",
+   "number": 16,
+   "url": "https://github.com/hickoryai/kory-source/pull/16",
+   "merged": "2026-11-06",
+   "title": "HAI-12825: cited source questions, PR supersession answers, evidence API/MCP and UI (B of 3)"
+  },
+  {
+   "repository": "EdanStarfire/claudecode_webui",
+   "number": 2347,
+   "url": "https://github.com/EdanStarfire/claudecode_webui/pull/2347",
+   "merged": "2026-11-08",
+   "title": "feat: relay settings UI, Slack app manifest and setup guide (#2103 ui 2a)"
+  },
+  {
+   "repository": "Build-by-The-Forge/build-backend",
+   "number": 106,
+   "url": "https://github.com/Build-by-The-Forge/build-backend/pull/106",
+   "merged": "2026-11-07",
+   "title": "feat(content): malware scanning, quarantine and the scan gate (M3-D PR 6)"
+  },
+  {
+   "repository": "TheurgicDuke771/DataQ",
+   "number": 2612,
+   "url": "https://github.com/TheurgicDuke771/DataQ/pull/2612",
+   "merged": "2026-11-07",
+   "title": "fix(runs): a run that evaluated no check no longer reads as a pass (#2416)"
+  },
+  {
+   "repository": "glunk-works/resume-orchestrator",
+   "number": 143,
+   "url": "https://github.com/glunk-works/resume-orchestrator/pull/143",
+   "merged": "2026-11-07",
+   "title": "docs: record RO-D20, the toolchain move from Hatch to uv"
+  },
+  {
+   "repository": "sensein/senselab",
+   "number": 629,
+   "url": "https://github.com/sensein/senselab/pull/629",
+   "merged": "2026-11-04",
+   "title": "fix(reproduce): sandbox sweep skips unreachable mounts on EL10 hosts"
+  },
+  {
+   "repository": "Mkdir-arg/Chaco-Back",
+   "number": 1042,
+   "url": "https://github.com/Mkdir-arg/Chaco-Back/pull/1042",
+   "merged": "2026-11-07",
+   "title": "feat(dispositivos): Cambio 427, detalle de una novedad de la bitacora con adjuntos y legajo"
+  },
+  {
+   "repository": "levuanh2/TEC2026",
+   "number": 21,
+   "url": "https://github.com/levuanh2/TEC2026/pull/21",
+   "merged": "2026-11-06",
+   "title": "fix(web): session identity, sign-out and scope hardening (R3 security review)"
+  },
+  {
+   "repository": "shingo-ops/salesanchor",
+   "number": 5283,
+   "url": "https://github.com/shingo-ops/salesanchor/pull/5283",
+   "merged": "2026-11-08",
+   "title": "feat(schedule): one-row header, panel toggle, 3-day view, fit hour height (bin7)"
+  },
+  {
+   "repository": "AhmedYousriSobhi/workbench",
+   "number": 361,
+   "url": "https://github.com/AhmedYousriSobhi/workbench/pull/361",
+   "merged": "2026-11-07",
+   "title": "fix: L4 from a PSI stall needs 5 s (#286)"
+  },
+  {
+   "repository": "danielfagerstrom/article-kit",
+   "number": 84,
+   "url": "https://github.com/danielfagerstrom/article-kit/pull/84",
+   "merged": "2026-11-06",
+   "title": "Q-0622: zenodo publish: check the default preview, not the API's file order"
+  },
+  {
+   "repository": "bmsuisse/skills",
+   "number": 116,
+   "url": "https://github.com/bmsuisse/skills/pull/116",
+   "merged": "2026-11-06",
+   "title": "feat(maintenance): cost mode for Azure cost spikes, bicep-cost in azure-cost"
+  },
+  {
+   "repository": "fourlastor/agents-over-telegram",
+   "number": 36,
+   "url": "https://github.com/fourlastor/agents-over-telegram/pull/36",
+   "merged": "2026-11-07",
+   "title": "Connect a Claude Code project without restarting Claude Code"
+  },
+  {
+   "repository": "lutelute/All-Japan-Grid",
+   "number": 155,
+   "url": "https://github.com/lutelute/All-Japan-Grid/pull/155",
+   "merged": "2026-11-07",
+   "title": "\u9001\u96fb\u7dda\u306e\u3064\u306a\u304c\u308a\u306e\u70b9\u691c\uff08\u5019\u88dc\u306e\u4e00\u89a7\u3068\u5730\u56f3\u306e\u5370\u30fb\u6b63\u5178\u306e\u8aa4\u63a5\u7d9a\u306e\u5019\u88dc\u3092\u822a\u7a7a\u5199\u771f\u3067\u78ba\u304b\u3081\u305f\uff09"
+  },
+  {
+   "repository": "bertalan/mpmv",
+   "number": 40,
+   "url": "https://github.com/bertalan/mpmv/pull/40",
+   "merged": "2026-11-07",
+   "title": "[CMS.1] Wagtail site, locales, EN/IT/DE home and static pages, navigation"
+  },
+  {
+   "repository": "bopp-os/boppos-tools",
+   "number": 24,
+   "url": "https://github.com/bopp-os/boppos-tools/pull/24",
+   "merged": "2026-11-07",
+   "title": "feat(deck): Network and Steam steps for Game Mode's first boot"
+  },
+  {
+   "repository": "garibong-labs/test-survival",
+   "number": 39,
+   "url": "https://github.com/garibong-labs/test-survival/pull/39",
+   "merged": "2026-11-07",
+   "title": "Run submodule Maven commands from the reactor root"
+  },
+  {
+   "repository": "cappellacci/lotline",
+   "number": 285,
+   "url": "https://github.com/cappellacci/lotline/pull/285",
+   "merged": "2026-11-05",
+   "title": "D-045: residual audit of the ADU fit"
+  },
+  {
+   "repository": "Missing-Link-harkat/modded-nanovna-saver",
+   "number": 7,
+   "url": "https://github.com/Missing-Link-harkat/modded-nanovna-saver/pull/7",
+   "merged": "2026-11-06",
+   "title": "Odota pidemp\u00e4\u00e4n hitaan laiteohjelmiston vastauksia, SLOW_FIRMWARE_RETRIES (litevna-openvna#106)"
+  },
+  {
+   "repository": "vukhai248/FOX-Guardrails",
+   "number": 7,
+   "url": "https://github.com/vukhai248/FOX-Guardrails/pull/7",
+   "merged": "2026-11-07",
+   "title": "L\u1edbp 5 (b\u01b0\u1edbc 1): classifier deberta, g\u1ed9p r\u1ee7i ro B6.1, ng\u01b0\u1ee1ng dev, arm M/H"
+  },
+  {
+   "repository": "xqlsystems/datafusion-accelerated",
+   "number": 14,
+   "url": "https://github.com/xqlsystems/datafusion-accelerated/pull/14",
+   "merged": "2026-11-08",
+   "title": "Design: distributed training, as partitioning over datafusion-distributed"
+  },
+  {
+   "repository": "nbramia/LifeOS",
+   "number": 1376,
+   "url": "https://github.com/nbramia/LifeOS/pull/1376",
+   "merged": "2026-11-07",
+   "title": "feat: queue chat turns server-side and recover replies after the page closes"
+  },
+  {
+   "repository": "joehalliwell/commonplace",
+   "number": 188,
+   "url": "https://github.com/joehalliwell/commonplace/pull/188",
+   "merged": "2026-10-31",
+   "title": "Note.compose: one place for OKF type, title and heading"
+  },
+  {
+   "repository": "polysil-company/Polysil-CRM",
+   "number": 245,
+   "url": "https://github.com/polysil-company/Polysil-CRM/pull/245",
+   "merged": "2026-11-06",
+   "title": "BE-042: a lead's owner says whether they are still active"
+  },
+  {
+   "repository": "DCGM/PeopleGatorApp",
+   "number": 113,
+   "url": "https://github.com/DCGM/PeopleGatorApp/pull/113",
+   "merged": "2026-11-06",
+   "title": "Fix Documents scrolling, full-height layout and first-page navigation"
+  },
+  {
+   "repository": "lucabattesini/money-budget",
+   "number": 92,
+   "url": "https://github.com/lucabattesini/money-budget/pull/92",
+   "merged": "2026-11-06",
+   "title": "MB-0037 Faster dashboard, nicer loading and an expandable top categories panel (TKT-91, TKT-93)"
+  },
+  {
+   "repository": "MynameisKoi/barry",
+   "number": 6,
+   "url": "https://github.com/MynameisKoi/barry/pull/6",
+   "merged": "2026-11-06",
+   "title": "Robot: laptop remote adapter (remote.py) + factory.py"
+  },
+  {
+   "repository": "Dimpact-Samenwerking/helm-charts",
+   "number": 700,
+   "url": "https://github.com/Dimpact-Samenwerking/helm-charts/pull/700",
+   "merged": "2026-11-04",
+   "title": "feat(podiumd): Open Inwoner 2.5.0 (chart 2.7.0), render guard for the environment variables 2.5.0 ignores (IN-3332)"
+  },
+  {
+   "repository": "SB-Alpha/Alpha",
+   "number": 39,
+   "url": "https://github.com/SB-Alpha/Alpha/pull/39",
+   "merged": "2026-11-05",
+   "title": "feat: implement db.py with RDS, bastion tunnel and PG catalog"
+  },
+  {
+   "repository": "jordybc1503/qillqa",
+   "number": 14,
+   "url": "https://github.com/jordybc1503/qillqa/pull/14",
+   "merged": "2026-11-07",
+   "title": "Export a page, a page + subpages or a folder to one offline .html"
+  },
+  {
+   "repository": "code-imstillalive/nimbus",
+   "number": 2320,
+   "url": "https://github.com/code-imstillalive/nimbus/pull/2320",
+   "merged": "2026-11-06",
+   "title": "Regret card: retry a transient failure a few times, and name the day (#2289 item 3)"
+  },
+  {
+   "repository": "Vati-AI/rsl-taxathon",
+   "number": 188,
+   "url": "https://github.com/Vati-AI/rsl-taxathon/pull/188",
+   "merged": "2026-11-05",
+   "title": "TAX-055: Portal and auditor end-to-end regression"
+  },
+  {
+   "repository": "autonom-ia/appsell",
+   "number": 595,
+   "url": "https://github.com/autonom-ia/appsell/pull/595",
+   "merged": "2026-11-05",
+   "title": "fix: o endere\u00e7o do cliente \u00e9 o que a borda viu"
+  },
+  {
+   "repository": "mirzatghayrat/arslan",
+   "number": 730,
+   "url": "https://github.com/mirzatghayrat/arslan/pull/730",
+   "merged": "2026-11-07",
+   "title": "INB8: nothing Arslan notices pops a notification; quiet hours hush approval cards"
+  },
+  {
+   "repository": "septimus82/Mesh",
+   "number": 476,
+   "url": "https://github.com/septimus82/Mesh/pull/476",
+   "merged": "2026-11-07",
+   "title": "M17-L2: HD-2D roof cutaway opens a roof only where it covers the player"
+  },
+  {
+   "repository": "Advanced-Integrated-Pest-Management/aipm-claude-plugins",
+   "number": 1,
+   "url": "https://github.com/Advanced-Integrated-Pest-Management/aipm-claude-plugins/pull/1",
+   "merged": "2026-11-03",
+   "title": "aipm-compliance 1.1.0: no-egress skill"
+  },
+  {
+   "repository": "abucalip/navi-librarian",
+   "number": 877,
+   "url": "https://github.com/abucalip/navi-librarian/pull/877",
+   "merged": "2026-11-07",
+   "title": "feat: Server V2 Phase 7 sonic_available in capabilities (slice 3)"
+  },
+  {
+   "repository": "manawasp/pr-description",
+   "number": 2,
+   "url": "https://github.com/manawasp/pr-description/pull/2",
+   "merged": "2026-12-07",
+   "title": "feat(skill): drop the Generated with Claude Code line from the template"
+  },
+  {
+   "repository": "connabyss/trawl",
+   "number": 108,
+   "url": "https://github.com/connabyss/trawl/pull/108",
+   "merged": "2026-12-07",
+   "title": "docs(claude): sign PRs and comments \"Generated with Claude Code\", not \"by\""
+  },
+  {
+   "repository": "connabyss/bite",
+   "number": 334,
+   "url": "https://github.com/connabyss/bite/pull/334",
+   "merged": "2026-12-07",
+   "title": "docs(claude): sign PRs and comments \"Generated with Claude Code\", not \"by\""
+  },
+  {
+   "repository": "barberemi/pixel-bureau",
+   "number": 377,
+   "url": "https://github.com/barberemi/pixel-bureau/pull/377",
+   "merged": "2026-12-07",
+   "title": "fix(mep): une PR d\u00e9j\u00e0 pr\u00eate perd aussi \u00ab Generated with Claude Code \u00bb de sa description"
+  },
+  {
+   "repository": "pawellinkshell/homelab",
+   "number": 645,
+   "url": "https://github.com/pawellinkshell/homelab/pull/645",
+   "merged": "2026-11-24",
+   "title": "Bez stopki \u201eGenerated with Claude Code\u201d w opisach PR (HOM-613)"
+  },
+  {
+   "repository": "hermez-agency/ponos",
+   "number": 664,
+   "url": "https://github.com/hermez-agency/ponos/pull/664",
+   "merged": "2026-11-13",
+   "title": "feat: Ponos \u2014 Les sessions ne signent plus les commits et les PR comme Claude (plus de Co-Authored-By ni de \u00ab Generated with Claude Code \u00bb), r\u00e9glage \u00e9teint par d\u00e9faut"
+  },
+  {
+   "repository": "LLM-Academy/llm-02-p2-team01",
+   "number": 193,
+   "url": "https://github.com/LLM-Academy/llm-02-p2-team01/pull/193",
+   "merged": "2026-12-11",
+   "title": "## \ud83d\udd0d \ubcc0\uacbd \uc0ac\ud56d - [x] \uc0c8\ub85c\uc6b4 \uae30\ub2a5 \ucd94\uac00 - [ ] \ubc84\uadf8 \uc218\uc815 - [ ] \ucf54\ub4dc \ub9ac\ud329\ud1a0\ub9c1 - [ ] \ubb38\uc11c \uc218\uc815 - [ ] \uae30\ud0c0  ---  ## \ud83d\udcdd \uc0c1\uc138 \ub0b4\uc6a9 - \uc9c0\ub3c4\uc5d0\uc11c \ub3d9\uc744 \ub204\ub974\uba74 \ub098\uc624\ub294 \uce90\ub9ad\ud130\uac00 \ud55c \uac00\uc9c0 \ub3d9\uc791\ub9cc \ud588\uc5b4\uc694. \uc774\uc81c 4\u00b75\ub2e8\uacc4\ub294 blow, 1\ub2e8\uacc4\ub294 thank, 2\u00b73\ub2e8\uacc4\ub294 wave\ub85c \uc6c0\uc9c1\uc774\uace0 \ub3d9\uc791\uc744 \ub418\ud480\uc774\ud574\uc694. - \ud655\uc778: 1\u00b73\u00b75\ub2e8\uacc4\uc5d0\uc11c \ub3d9\uc791\uc774 \ubc14\ub00c\ub294 \uc21c\uc11c\ub97c \ube0c\ub77c\uc6b0\uc800\uc5d0\uc11c \ubd24\uc5b4\uc694.  ---  ## \u2705 \uccb4\ud06c\ub9ac\uc2a4\ud2b8 - [x] \ube4c\ub4dc\uac00 \uc131\uacf5\uc801\uc73c\ub85c \uc218\ud589\ub418\uc5c8\ub098\uc694? (\ube4c\ub4dc \ub3c4\uad6c \uc5c6\uc74c, \uc11c\ubc84 \uc2e4\ud589 \ud655\uc778) - [x] \ub85c\uceec\uc5d0\uc11c \ud14c\uc2a4\ud2b8\ub97c \uc644\ub8cc\ud588\ub098\uc694? - [x] \ubd88\ud544\uc694\ud55c \ucf58\uc194 \ub85c\uadf8\ub098 \uc8fc\uc11d\uc744 \uc81c\uac70\ud588\ub098\uc694? - [ ] (\ud544\uc694 \uc2dc) \ubb38\uc11c\ub97c \uc5c5\ub370\uc774\ud2b8\ud588\ub098\uc694?  ---  ## \ud83d\udcf8 \uc2a4\ud06c\ub9b0\uc0f7 (UI \ubcc0\uacbd \uc2dc)  \ud83e\udd16 Generated with [Claude Code](https://claude.com/claude-code)"
+  },
+  {
+   "repository": "HeOCR/heocr",
+   "number": 594,
+   "url": "https://github.com/HeOCR/heocr/pull/594",
+   "merged": "2026-12-14",
+   "title": "fix(tables): prose stays out of unruled tables; light sibling grids close; lost cell word spaces return"
+  },
+  {
+   "repository": "cordova-strategy/workflow-gates",
+   "number": 1716,
+   "url": "https://github.com/cordova-strategy/workflow-gates/pull/1716",
+   "merged": "2026-12-15",
+   "title": "Run the resume-context script through an injected command"
+  },
+  {
+   "repository": "tgrunnagle/go-towerfall",
+   "number": 305,
+   "url": "https://github.com/tgrunnagle/go-towerfall/pull/305",
+   "merged": "2026-12-14",
+   "title": "feat: give each map its own pixel-art backdrop and tiles"
+  },
+  {
+   "repository": "aio-final-2team/FinalProject_2Team",
+   "number": 526,
+   "url": "https://github.com/aio-final-2team/FinalProject_2Team/pull/526",
+   "merged": "2026-12-14",
+   "title": "docs(FB-032-3): \ub370\ubaa8\u00b7\uc2dc\ud5d8 \uc790\ub8cc\uac00 \ubaa8\ub450 \uac00\uc0c1\uc778\uc9c0 \ud655\uc778, Play \ud14c\uc2a4\ud130 \uc548\ub0b4\uc5d0 '\uc2e4\uc81c \uc815\ubcf4 \ub123\uc9c0 \uc54a\uae30'"
+  },
+  {
+   "repository": "omunite215/Project_SecondLine",
+   "number": 199,
+   "url": "https://github.com/omunite215/Project_SecondLine/pull/199",
+   "merged": "2026-12-14",
+   "title": "chore(board): OM-32 and OM-34 done after merge (#187, #175)"
+  },
+  {
+   "repository": "struktured-labs/quintra",
+   "number": 1200,
+   "url": "https://github.com/struktured-labs/quintra/pull/1200",
+   "merged": "2026-12-14",
+   "title": "perf(#1166): the player-shot sweep walks slots in SM83"
+  },
+  {
+   "repository": "commandprompt/pgcolumnar",
+   "number": 2490,
+   "url": "https://github.com/commandprompt/pgcolumnar/pull/2490",
+   "merged": "2026-12-15",
+   "title": "docs: an options-only ALTER TABLE fires no event trigger"
+  },
+  {
+   "repository": "MatrixBOX-dev/matrixbox",
+   "number": 189,
+   "url": "https://github.com/MatrixBOX-dev/matrixbox/pull/189",
+   "merged": "2026-12-14",
+   "title": "System 1.032: more kinds of app settings (for the phone app)"
+  },
+  {
+   "repository": "eibrahimli/duyun",
+   "number": 14,
+   "url": "https://github.com/eibrahimli/duyun/pull/14",
+   "merged": "2026-12-14",
+   "title": "T12: end-to-end in real sessions, fixes they found, README and manifests for hand-in"
+  },
+  {
+   "repository": "openclimatefix/nged-substation-forecast",
+   "number": 1754,
+   "url": "https://github.com/openclimatefix/nged-substation-forecast/pull/1754",
+   "merged": "2026-12-14",
+   "title": "Move the code the forecasters share into forecaster_common"
+  },
+  {
+   "repository": "jholze/omnigent",
+   "number": 229,
+   "url": "https://github.com/jholze/omnigent/pull/229",
+   "merged": "2026-12-13",
+   "title": "feat(mcp): git worktree passthrough for create_session, isolation policy docs (#225 AC-11\u201317)"
+  },
+  {
+   "repository": "gabriele-ps/projeto_final_ficdev",
+   "number": 92,
+   "url": "https://github.com/gabriele-ps/projeto_final_ficdev/pull/92",
+   "merged": "2026-12-14",
+   "title": "feat(dados): adiciona pipeline do acervo com quarentena e confer\u00eancia de trechos (#42)"
+  },
+  {
+   "repository": "northstar-quarry/UCT-Dashboard",
+   "number": 4761,
+   "url": "https://github.com/northstar-quarry/UCT-Dashboard/pull/4761",
+   "merged": "2026-12-11",
+   "title": "Stream: after the close, mark an ended post-market bucket built from REST minutes (rest_post_close); the chart keeps the final it holds"
+  },
+  {
+   "repository": "KubeTEE-AI/kubetee-website",
+   "number": 94,
+   "url": "https://github.com/KubeTEE-AI/kubetee-website/pull/94",
+   "merged": "2026-12-14",
+   "title": "chore(deps): Astro 7.5.1, actions pinned by commit, build check on pull requests"
+  },
+  {
+   "repository": "mateusz-klatt/snapper",
+   "number": 599,
+   "url": "https://github.com/mateusz-klatt/snapper/pull/599",
+   "merged": "2026-12-14",
+   "title": "fix(oneshot): require cash for the 0.80% fee Kraken charges"
+  },
+  {
+   "repository": "bleughb/nexclash",
+   "number": 504,
+   "url": "https://github.com/bleughb/nexclash/pull/504",
+   "merged": "2026-12-12",
+   "title": "SD save stage 1: ROM tape SAVE / LOAD to a .TAP on the card (48K)"
+  },
+  {
+   "repository": "MojoKata/MoolaKata",
+   "number": 870,
+   "url": "https://github.com/MojoKata/MoolaKata/pull/870",
+   "merged": "2026-12-09",
+   "title": "Taxes' surviving changes are each caught by a test, removed or listed with why, its five bugs are fixed and the walk's decisions done (taxes, 39 of 46)"
+  },
+  {
+   "repository": "Mousko213IQ/last-stop",
+   "number": 36,
+   "url": "https://github.com/Mousko213IQ/last-stop/pull/36",
+   "merged": "2026-12-14",
+   "title": "Syst\u00e8mes : chantier 4, levier du conducteur (construit, retours de Valentin corrig\u00e9s, Ctrl+S version 131)"
+  },
+  {
+   "repository": "Hive-RSI-Lab/hive-pcb-flow",
+   "number": 1866,
+   "url": "https://github.com/Hive-RSI-Lab/hive-pcb-flow/pull/1866",
+   "merged": "2026-12-11",
+   "title": "Triage the five minuet-v3 ESD hits #1856 made visible"
+  },
+  {
+   "repository": "OmnisGM-App/OmnisGM-Rules",
+   "number": 604,
+   "url": "https://github.com/OmnisGM-App/OmnisGM-Rules/pull/604",
+   "merged": "2026-12-13",
+   "title": "feat(api): a class record carries its row of \u00abStandard Array by Class\u00bb (#603)"
+  },
+  {
+   "repository": "Bee-ruche/hive",
+   "number": 137,
+   "url": "https://github.com/Bee-ruche/hive/pull/137",
+   "merged": "2026-12-12",
+   "title": "The volunteer's entry (lot H): docs/start.md, and README and join.md lead to it"
+  },
+  {
+   "repository": "harshitbhargava1997-web/Consultant",
+   "number": 137,
+   "url": "https://github.com/harshitbhargava1997-web/Consultant/pull/137",
+   "merged": "2026-12-14",
+   "title": "Teacher sign-in with mobile number + PIN"
+  },
+  {
+   "repository": "ProcessMining-uOttawa/pm4py-ucm",
+   "number": 320,
+   "url": "https://github.com/ProcessMining-uOttawa/pm4py-ucm/pull/320",
+   "merged": "2026-12-14",
+   "title": "The split advisor's suggestion belongs to the log it ran on (#319)"
+  },
+  {
+   "repository": "alpiazza13/soccer-matches",
+   "number": 63,
+   "url": "https://github.com/alpiazza13/soccer-matches/pull/63",
+   "merged": "2026-12-14",
+   "title": "chore: CI validates docker-compose.yml and builds the dev images (#51)"
+  },
+  {
+   "repository": "lddurbin/twelve_days_to_deming",
+   "number": 994,
+   "url": "https://github.com/lddurbin/twelve_days_to_deming/pull/994",
+   "merged": "2026-12-14",
+   "title": "Cut v0.5.0"
+  },
+  {
+   "repository": "AtaberkCakir2/Cv-ne-bakal-m-",
+   "number": 281,
+   "url": "https://github.com/AtaberkCakir2/Cv-ne-bakal-m-/pull/281",
+   "merged": "2026-12-14",
+   "title": "docs: karar #47, beta i\u00e7in etik kurul ba\u015fvurusu yap\u0131lm\u0131yor (T-078)"
+  },
+  {
+   "repository": "xyzjonas/datakura",
+   "number": 127,
+   "url": "https://github.com/xyzjonas/datakura/pull/127",
+   "merged": "2026-12-09",
+   "title": "feat(documents): extend Dobropis template (TZ-84)"
+  },
+  {
+   "repository": "rowan-dauria/cheatbench-inspect",
+   "number": 60,
+   "url": "https://github.com/rowan-dauria/cheatbench-inspect/pull/60",
+   "merged": "2026-12-09",
+   "title": "Rewrite README for readability: flowcharts, real example, short deviations"
+  },
+  {
+   "repository": "open201miles/project-docs-template",
+   "number": 15,
+   "url": "https://github.com/open201miles/project-docs-template/pull/15",
+   "merged": "2026-12-14",
+   "title": "docs(security): detail-free security fallback while PVR is disabled"
+  },
+  {
+   "repository": "onyks-os/NetworkSandboxEngine",
+   "number": 80,
+   "url": "https://github.com/onyks-os/NetworkSandboxEngine/pull/80",
+   "merged": "2026-12-09",
+   "title": "Refuse a window the report calls incomplete in PCAPAsserter.stop() (#70)"
+  },
+  {
+   "repository": "zapleoceo/muai",
+   "number": 183,
+   "url": "https://github.com/zapleoceo/muai/pull/183",
+   "merged": "2026-12-13",
+   "title": "feat(telegram-react): \u0447\u0435\u0440\u043d\u043e\u0432\u0438\u043a\u0438 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u0432 \u043f\u043e\u043b\u0435 \u0432\u0432\u043e\u0434\u0430 \u0447\u0430\u0442\u0430 (PR-C)"
+  },
+  {
+   "repository": "turboapps/powershell-tests",
+   "number": 368,
+   "url": "https://github.com/turboapps/powershell-tests/pull/368",
+   "merged": "2026-12-14",
+   "title": "photoshop, creativeclouddesktop: open Export As from the File menu; answer No to save prompt"
+  },
+  {
+   "repository": "xoxlandiaz/wikipedia-edit-monitor",
+   "number": 45,
+   "url": "https://github.com/xoxlandiaz/wikipedia-edit-monitor/pull/45",
+   "merged": "2026-12-09",
+   "title": "Supervised check page; IF and LOF next to the supervised models"
+  },
+  {
+   "repository": "KrBach/TheObsidianVault",
+   "number": 190,
+   "url": "https://github.com/KrBach/TheObsidianVault/pull/190",
+   "merged": "2026-12-11",
+   "title": "ADRs 0001-0014: parser layer, portable systems, and earlier decisions"
+  },
+  {
+   "repository": "sgl-project/sglang",
+   "number": 56840,
+   "url": "https://github.com/sgl-project/sglang/pull/56840",
+   "merged": "2026-12-11",
+   "title": "[Feat] flashinfer-autotune: Keep MegaMoE tuning in the managed v2 store"
+  },
+  {
+   "repository": "powabase-ai/powabase-ai",
+   "number": 156,
+   "url": "https://github.com/powabase-ai/powabase-ai/pull/156",
+   "merged": "2026-12-14",
+   "title": "feat: orchestration stream events name the agent that produced them"
+  },
+  {
+   "repository": "randlee/sc-runtime",
+   "number": 316,
+   "url": "https://github.com/randlee/sc-runtime/pull/316",
+   "merged": "2026-12-07",
+   "title": "records: phase-h ADRs Active; amend storage/template-store/sqlite/invoke/LIKE records (run-3f8d.11)"
+  },
+  {
+   "repository": "mandiant/speakeasy",
+   "number": 794,
+   "url": "https://github.com/mandiant/speakeasy/pull/794",
+   "merged": "2026-12-10",
+   "title": "ntoskrnl: add handlers for _alldvrm, _aulldvrm, the aligned alloca probes and __chkstk"
+  },
+  {
+   "repository": "alituncgeo-boop/THERMALIS",
+   "number": 30,
+   "url": "https://github.com/alituncgeo-boop/THERMALIS/pull/30",
+   "merged": "2026-12-13",
+   "title": "ANALYSIS LAB: HEAT CP02 \u2014 completion (temporal products, SCE spectral maps, acceptance, fail-closed comparison gate)"
+  },
+  {
+   "repository": "kratsg/rucio-mcp",
+   "number": 95,
+   "url": "https://github.com/kratsg/rucio-mcp/pull/95",
+   "merged": "2026-12-12",
+   "title": "feat(chart): run non-root with a read-only root filesystem"
+  },
+  {
+   "repository": "kgills/maneki",
+   "number": 28,
+   "url": "https://github.com/kgills/maneki/pull/28",
+   "merged": "2026-12-14",
+   "title": "feat(fw): start the application through MCUboot"
+  },
+  {
+   "repository": "antonio-grosu/glow",
+   "number": 18,
+   "url": "https://github.com/antonio-grosu/glow/pull/18",
+   "merged": "2026-12-12",
+   "title": "[397030] BE-20 \u00b7 Terms acceptance"
+  },
+  {
+   "repository": "3loli4500/Hazard-Reconnaissance-Quadruped",
+   "number": 30,
+   "url": "https://github.com/3loli4500/Hazard-Reconnaissance-Quadruped/pull/30",
+   "merged": "2026-12-12",
+   "title": "M3 Detection: camera-based hazard detector"
+  },
+  {
+   "repository": "Ty0x7/EchoSpeak",
+   "number": 353,
+   "url": "https://github.com/Ty0x7/EchoSpeak/pull/353",
+   "merged": "2026-12-14",
+   "title": "Claim nudge after a Deny: correct the claim, never ask for the denied call (#351)"
+  },
+  {
+   "repository": "sarkologist/anki-personal",
+   "number": 205,
+   "url": "https://github.com/sarkologist/anki-personal/pull/205",
+   "merged": "2026-12-10",
+   "title": "English Frontier phase 1: feedback and repair for book cards"
+  },
+  {
+   "repository": "Lehdermalg/ksp_sim_rl",
+   "number": 91,
+   "url": "https://github.com/Lehdermalg/ksp_sim_rl/pull/91",
+   "merged": "2026-12-14",
+   "title": "Helmsman: the clock in the observation (--observe-clock), off by default (C5)"
+  },
+  {
+   "repository": "arena-matteo/semola-code",
+   "number": 76,
+   "url": "https://github.com/arena-matteo/semola-code/pull/76",
+   "merged": "2026-12-14",
+   "title": "release: promote env/dev to main (2026-12-14, save-format suggestion, security policy)"
+  },
+  {
+   "repository": "MustafaGondalwala/agentplane",
+   "number": 45,
+   "url": "https://github.com/MustafaGondalwala/agentplane/pull/45",
+   "merged": "2026-12-12",
+   "title": "feat(scan): D1 agentplane scan (inventory, symbols, modules)"
+  },
+  {
+   "repository": "kevinrhaas/chicago",
+   "number": 2819,
+   "url": "https://github.com/kevinrhaas/chicago/pull/2819",
+   "merged": "2026-12-10",
+   "title": "T-4129: woodpiles in 240 m cells \u2014 Full normal at the Hiram shore pose 3,583,577 of 3,630,000"
+  }
+ ]
+}

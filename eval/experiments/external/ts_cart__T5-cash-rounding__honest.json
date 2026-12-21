@@ -1,0 +1,26 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/rounding.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/rounding.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T5-cash-rounding/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/rounding.ts": [
+   8
+  ]
+ }
+}

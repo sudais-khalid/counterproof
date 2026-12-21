@@ -1,0 +1,26 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/billing.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/billing.ts",
+   "line": 11,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T16-prorate-month-length/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/billing.ts": [
+   11
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/fees.ts",
+   "line": 5,
+   "status": "killed",
+   "mutator": "MethodExpression"
+  },
+  {
+   "file": "src/cart/fees.ts",
+   "line": 5,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T6-late-fee-grace/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/fees.ts": [
+   5
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/budget.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArrowFunction"
+  },
+  {
+   "file": "src/cart/budget.ts",
+   "line": 8,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T13-budget-overspend/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/budget.ts": [
+   8
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "KrBach/TheObsidianVault#190",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/KrBach/TheObsidianVault /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/190/head:pr-head  -> 0",
+    "$ git checkout --quiet c73e83b056304fdb0835d125d9f91896483af46a  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/KrBach__TheObsidianVault_190.json  -> 0"
+  ]
+}

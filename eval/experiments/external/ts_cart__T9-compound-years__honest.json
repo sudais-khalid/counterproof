@@ -1,0 +1,38 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "UpdateOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T9-compound-years/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/interest.ts": [
+   29
+  ]
+ }
+}

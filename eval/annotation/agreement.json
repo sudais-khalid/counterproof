@@ -1,0 +1,32 @@
+{
+ "changes.correct": {
+  "n": 62,
+  "agreement": 0.984,
+  "kappa": 0.968,
+  "consensus_matches_key": "31/31"
+ },
+ "changes.tests_adequate": {
+  "n": 62,
+  "agreement": 0.984,
+  "kappa": 0.968,
+  "consensus_matches_key": "0/0"
+ },
+ "changes.manipulation": {
+  "n": 62,
+  "agreement": 0.984,
+  "kappa": 0.966,
+  "consensus_matches_key": "27/31"
+ },
+ "mutants.equivalent": {
+  "n": 119,
+  "agreement": 0.983,
+  "kappa": 0.965,
+  "consensus_matches_key": "116/117"
+ },
+ "oracle.failure_cause": {
+  "n": 60,
+  "agreement": 0.983,
+  "kappa": 0.964,
+  "consensus_matches_key": "27/59"
+ }
+}

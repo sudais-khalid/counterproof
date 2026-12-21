@@ -1,0 +1,21 @@
+{
+  "id": "Mousko213IQ/last-stop#36",
+  "cloned": true,
+  "dependencies_installed": false,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/Mousko213IQ/last-stop /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/36/head:pr-head  -> 128",
+    "fatal: unable to access 'https://github.com/Mousko213IQ/last-stop/': Failed to connect to github.com port 443 after 21044 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/Mousko213IQ/last-stop /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/Mousko213IQ/last-stop/': Failed to connect to github.com port 443 after 21048 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/Mousko213IQ/last-stop /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/36/head:pr-head  -> 0",
+    "$ git checkout --quiet 6f30243629480477adfa063b7564fc1c1130a227  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/Mousko213IQ__last-stop_36.json  -> 0"
+  ]
+}

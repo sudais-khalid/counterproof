@@ -1,0 +1,34 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 10,
+   "status": "killed",
+   "mutator": "BooleanLiteral"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 10,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 10,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T15-refund-unopened/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/refunds.ts": [
+   10,
+   11,
+   12
+  ]
+ }
+}

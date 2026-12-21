@@ -1,0 +1,22 @@
+{
+  "id": "open201miles/project-docs-template#15",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/open201miles/project-docs-template /tmp/case/src  -> 128",
+    "fatal: unable to access 'https://github.com/open201miles/project-docs-template/': Failed to connect to github.com port 443 after 21057 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/open201miles/project-docs-template /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/15/head:pr-head  -> 0",
+    "$ git checkout --quiet 6436d44bb5ef6b36b69d3213d252e418c20152ba  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 1",
+    "Resolved 1 package in 2ms\n   Building project-docs-template @ file:///tmp/case/src\nerror: Failed to build `project-docs-template @ file:///tmp/case/src`\n  cause: The build backend returned an error\n  cause: Call to `setuptools.build_meta.get_requires_for_build_editable` failed (exit status: 1)\n\n         [stderr]\n         error: Multiple top-level packages discovered in a flat-layout: ['assets', 'template'].\n\n         To avoid accidental inclusion of unwanted files or directories,\n         setuptools will not proceed with this build.\n\n         If you are trying to create a single distribution with multiple packages\n         on purpose, you should not rely on automatic discovery.\n         Instead, consider the following options:\n\n         1. set up custom discovery (`find` directive with `include` or `exclude`)\n         2. use a `src-layout`\n         3. explicitly set `py_modules` or `packages` with a list of names\n\n         To find more information, look for \"package discovery\" on setuptools docs.\n\nhint: Build failures usually indicate a problem with the package or the build environment\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest ruff  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-env  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/open201miles__project-docs-template_15.json  -> 0"
+  ]
+}

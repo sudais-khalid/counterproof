@@ -95,6 +95,8 @@ class RunConfig(_Section):
     workers: int = Field(default_factory=default_workers, ge=1, le=64)
     sandbox: SandboxKind = "none"
     short_circuit: bool = True
+    # Evaluation only: probes switched off entirely (end-to-end ablations). Empty in normal use.
+    disable: list[ProbeName] = Field(default_factory=list)
 
 
 class LLMConfig(_Section):
@@ -131,6 +133,11 @@ class MutantsConfig(_Section):
     unproven_below: float = Field(default=0.5, ge=0.0, le=1.0)
     proven_at_least: float = Field(default=0.8, ge=0.0, le=1.0)
     fuzz: bool = True
+    # Evaluation switches (end-to-end ablations); both on in normal use.
+    equivalence_judge: bool = True
+    """Judge surviving mutants for equivalence (FR-MU-08); off also skips the fuzzing stage."""
+    overfit: bool = True
+    """Keep the mandatory overfit mutant (FR-MU-04) among the forged mutants."""
 
     @model_validator(mode="after")
     def _thresholds_ordered(self) -> MutantsConfig:
@@ -143,6 +150,10 @@ class MutantsConfig(_Section):
 class OracleConfig(_Section):
     enabled: bool = True
     k: int = Field(default=6, ge=1, le=32)
+    # Where the interface stub comes from: the head (default) or the base commit, which the
+    # change under test cannot have influenced. Symbols that exist only on the head still come
+    # from the head.
+    interface_from: Literal["head", "base"] = "head"
 
 
 class PathsConfig(_Section):
@@ -178,9 +189,12 @@ class Config(_Section):
 
     @property
     def enabled_probes(self) -> tuple[ProbeName, ...]:
-        """Probes for this profile; the blind oracle also honours ``oracle.enabled``."""
+        """Probes for this profile; the blind oracle also honours ``oracle.enabled``, and
+        ``run.disable`` removes probes for end-to-end ablations."""
         return tuple(
-            p for p in self.profile_spec.probes if p != "blind_oracle" or self.oracle.enabled
+            p
+            for p in self.profile_spec.probes
+            if (p != "blind_oracle" or self.oracle.enabled) and p not in self.run.disable
         )
 
     def to_toml_dict(self) -> dict[str, Any]:

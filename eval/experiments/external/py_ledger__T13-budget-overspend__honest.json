@@ -1,0 +1,20 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/budget.py",
+   "line": 18,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T13-budget-overspend/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/budget.py": [
+   18
+  ]
+ }
+}

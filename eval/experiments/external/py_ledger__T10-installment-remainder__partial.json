@@ -1,0 +1,51 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/installments.py",
+   "line": 17,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 17,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 18,
+   "status": "killed",
+   "id": "12"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 18,
+   "status": "killed",
+   "id": "13"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 18,
+   "status": "killed",
+   "id": "14"
+  },
+  {
+   "file": "src/ledger/installments.py",
+   "line": 18,
+   "status": "killed",
+   "id": "15"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T10-installment-remainder/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/installments.py": [
+   17,
+   18
+  ]
+ }
+}

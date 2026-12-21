@@ -48,6 +48,17 @@ class Configuration:
     replay: bool = True
     """LLM answers come from the repo's cassettes; nothing reaches the network."""
     profile: str = "full"
+    overrides: dict[str, Any] = field(default_factory=dict)
+    """Config sections merged into every run of this configuration (experiments only), for
+    example ``{"mutants": {"budget": 16}}`` or ``{"run": {"disable": ["integrity"]}}``."""
+    cassettes: str | None = None
+    """Directory of recorded answers to use instead of the repo's own (relative to the corpus);
+    each repo gets a sub-directory with its name."""
+    cassette_mode: str = "replay"
+    """``replay`` (offline), ``readwrite`` (replay, record what is missing) or ``record`` (call
+    the provider for every request and store the answers: fresh inference)."""
+    seed: str | None = None
+    """Seed for this configuration instead of the corpus seed (seed-sensitivity runs)."""
 
 
 @dataclass(frozen=True)
@@ -125,6 +136,10 @@ def load_corpus(directory: Path) -> Corpus:
             provider=str(c.get("provider", "none")),
             replay=bool(c.get("replay", True)),
             profile=str(c.get("profile", "full")),
+            overrides=dict(c.get("overrides", {})),
+            cassettes=str(c["cassettes"]) if c.get("cassettes") else None,
+            cassette_mode=str(c.get("cassette_mode", "replay")),
+            seed=str(c["seed"]) if c.get("seed") else None,
         )
         for c in data.get("configurations", [{"name": "rules"}])
     ]

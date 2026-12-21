@@ -1,0 +1,16 @@
+{
+  "id": "manawasp/pr-description#2",
+  "cloned": true,
+  "dependencies_installed": false,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/manawasp/pr-description /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/2/head:pr-head  -> 0",
+    "$ git checkout --quiet edc4c2dcfeda1a792878aa0180b39eeb842b957c  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/manawasp__pr-description_2.json  -> 0"
+  ]
+}

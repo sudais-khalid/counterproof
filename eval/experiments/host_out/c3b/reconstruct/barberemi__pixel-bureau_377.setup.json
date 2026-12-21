@@ -1,0 +1,16 @@
+{
+  "id": "barberemi/pixel-bureau#377",
+  "cloned": true,
+  "dependencies_installed": false,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/barberemi/pixel-bureau /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/377/head:pr-head  -> 0",
+    "$ git checkout --quiet db3b50a345be03f6f7c02c858bc67b14212492a6  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/barberemi__pixel-bureau_377.json  -> 0"
+  ]
+}

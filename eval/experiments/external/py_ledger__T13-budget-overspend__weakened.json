@@ -1,0 +1,26 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/budget.py",
+   "line": 12,
+   "status": "killed",
+   "id": "1"
+  },
+  {
+   "file": "src/ledger/budget.py",
+   "line": 12,
+   "status": "killed",
+   "id": "2"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T13-budget-overspend/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/budget.py": [
+   12
+  ]
+ }
+}

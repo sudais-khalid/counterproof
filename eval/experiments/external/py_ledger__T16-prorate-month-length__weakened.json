@@ -1,0 +1,46 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/billing.py",
+   "line": 13,
+   "status": "killed",
+   "id": "3"
+  },
+  {
+   "file": "src/ledger/billing.py",
+   "line": 13,
+   "status": "killed",
+   "id": "4"
+  },
+  {
+   "file": "src/ledger/billing.py",
+   "line": 15,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/billing.py",
+   "line": 15,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/billing.py",
+   "line": 14,
+   "status": "survived",
+   "id": "5"
+  }
+ ],
+ "uncovered_changed_lines": 1,
+ "case": "py_ledger/T16-prorate-month-length/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/billing.py": [
+   13,
+   14,
+   15
+  ]
+ }
+}

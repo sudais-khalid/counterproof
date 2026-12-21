@@ -1,0 +1,31 @@
+{
+  "id": "TheurgicDuke771/DataQ#2612",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/TheurgicDuke771/DataQ /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/2612/head:pr-head  -> 128",
+    "fatal: unable to access 'https://github.com/TheurgicDuke771/DataQ/': Failed to connect to github.com port 443 after 21072 ms: Couldn't connect to server\n",
+    "$ git clone --quiet https://github.com/TheurgicDuke771/DataQ /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/2612/head:pr-head  -> 0",
+    "$ git checkout --quiet 1a3301e1e18a66f0873ca03a069b3988c08aaf76  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .  -> 1",
+    "error: The build backend returned an error\n  cause: Call to `setuptools.backends.legacy:build.get_requires_for_build_editable` failed (exit status: 1)\n\n         [stderr]\n         Traceback (most recent call last):\n           File \"<string>\", line 8, in <module>\n         ModuleNotFoundError: No module named 'setuptools.backends'\n",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements-docs.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r backend/requirements-tooling.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r backend/requirements-typecheck.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r packages/dataq-client/requirements-dev.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e packages/dataq-client  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip-audit==2.10.0  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r backend/requirements-dev.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python PyYAML==6.0.3  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -r requirements-docs.txt  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-asyncio pytest-cov pytest-env pytest-httpx  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/TheurgicDuke771__DataQ_2612.json  -> 0"
+  ]
+}

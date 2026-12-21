@@ -1,0 +1,14 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T2-round-half-up/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/rounding.py": [
+   5,
+   13
+  ]
+ }
+}

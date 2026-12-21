@@ -1,0 +1,27 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 20,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/rounding.py",
+   "line": 20,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T5-cash-rounding/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/rounding.py": [
+   5,
+   20
+  ]
+ }
+}

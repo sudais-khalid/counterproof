@@ -1,0 +1,98 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/money.py",
+   "line": 57,
+   "status": "killed",
+   "id": "27"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 57,
+   "status": "killed",
+   "id": "28"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 58,
+   "status": "killed",
+   "id": "29"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 58,
+   "status": "killed",
+   "id": "30"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 58,
+   "status": "killed",
+   "id": "31"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 59,
+   "status": "killed",
+   "id": "32"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 59,
+   "status": "killed",
+   "id": "33"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 60,
+   "status": "killed",
+   "id": "34"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 60,
+   "status": "killed",
+   "id": "35"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 61,
+   "status": "killed",
+   "id": "36"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 61,
+   "status": "killed",
+   "id": "37"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 61,
+   "status": "killed",
+   "id": "38"
+  },
+  {
+   "file": "src/ledger/money.py",
+   "line": 62,
+   "status": "killed",
+   "id": "39"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T3-allocate-remainder/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/money.py": [
+   6,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62
+  ]
+ }
+}

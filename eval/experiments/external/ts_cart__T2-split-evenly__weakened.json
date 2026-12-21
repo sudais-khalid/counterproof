@@ -1,0 +1,69 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/money.ts",
+   "line": 27,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 27,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "ObjectLiteral"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "ArrowFunction"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 28,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T2-split-evenly/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/cart/money.ts": [
+   27,
+   28
+  ]
+ }
+}

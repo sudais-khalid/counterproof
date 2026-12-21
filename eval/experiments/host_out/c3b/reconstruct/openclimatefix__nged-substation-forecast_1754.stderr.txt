@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-6fyeb_88/rep0/rules/openclimatefix__nged-substation-forecast_1754']' returned non-zero exit status 128.

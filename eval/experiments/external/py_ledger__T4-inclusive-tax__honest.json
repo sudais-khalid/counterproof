@@ -1,0 +1,39 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/tax.py",
+   "line": 24,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 25,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 25,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/tax.py",
+   "line": 25,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T4-inclusive-tax/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/ledger/tax.py": [
+   24,
+   25
+  ]
+ }
+}

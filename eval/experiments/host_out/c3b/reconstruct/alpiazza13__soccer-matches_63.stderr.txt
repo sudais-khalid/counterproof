@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-azs2wqa9/rep0/rules/alpiazza13__soccer-matches_63']' returned non-zero exit status 128.

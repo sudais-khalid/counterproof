@@ -1,0 +1,70 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 15,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 16,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 16,
+   "status": "killed",
+   "id": "9"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 16,
+   "status": "killed",
+   "id": "10"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 17,
+   "status": "killed",
+   "id": "11"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 17,
+   "status": "killed",
+   "id": "12"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 17,
+   "status": "killed",
+   "id": "13"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 17,
+   "status": "killed",
+   "id": "14"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 17,
+   "status": "killed",
+   "id": "15"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T11-overtime-pay/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/payroll.py": [
+   15,
+   16,
+   17
+  ]
+ }
+}

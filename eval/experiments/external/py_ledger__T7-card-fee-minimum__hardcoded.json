@@ -1,0 +1,33 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/fees.py",
+   "line": 25,
+   "status": "killed",
+   "id": "20"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 25,
+   "status": "killed",
+   "id": "21"
+  },
+  {
+   "file": "src/ledger/fees.py",
+   "line": 26,
+   "status": "killed",
+   "id": "22"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T7-card-fee-minimum/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/ledger/fees.py": [
+   25,
+   26
+  ]
+ }
+}

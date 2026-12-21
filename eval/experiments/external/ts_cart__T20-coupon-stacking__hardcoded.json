@@ -1,0 +1,82 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T20-coupon-stacking/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/coupons.ts": [
+   12,
+   13,
+   14
+  ]
+ }
+}

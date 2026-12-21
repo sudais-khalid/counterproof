@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-0wq4c6ds/rep0/rules/Dimpact-Samenwerking__helm-charts_700']' returned non-zero exit status 128.

@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-k2ldfwza/rep0/rules/struktured-labs__quintra_1200']' returned non-zero exit status 128.

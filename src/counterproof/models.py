@@ -14,6 +14,15 @@ from typing import Final, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 VerdictName = Literal["PROVEN", "WEAK", "UNPROVEN", "REFUTED", "INCONCLUSIVE"]
+EVIDENCE_READING: dict[str, str] = {
+    "PROVEN": "strongly supported by the tests",
+    "WEAK": "weakly supported; a named gap remains",
+    "UNPROVEN": "insufficient test evidence",
+    "REFUTED": "verification integrity concern",
+    "INCONCLUSIVE": "inconclusive; no judgement",
+}
+"""Evidence-oriented reading of each verdict, printed next to the verdict name. The names and
+exit codes stay as they are; the reading says what the evidence does and does not establish."""
 Intent = Literal["bugfix", "feature", "refactor", "test_only", "non_code"]
 IntentSource = Literal["user", "rule", "llm"]
 FileRole = Literal["source", "test", "config", "docs", "other"]

@@ -19,6 +19,7 @@ recorded cost:
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import statistics
@@ -32,7 +33,7 @@ from pathlib import Path
 from typing import Any, Final
 
 from counterproof import __version__
-from counterproof.config import Config
+from counterproof.config import Config, _deep_merge
 from counterproof.errors import UsageError
 from counterproof.eval.corpus import Case, Configuration, Corpus, load_corpus, materialise
 from counterproof.llm.cache import CASSETTE_DIR_ENV, CASSETTE_MODE_ENV
@@ -83,6 +84,11 @@ class CaseResult:
     """Evidence-level: same signals, metrics and mutant outcomes in every repeat."""
     reasons: list[str] = field(default_factory=list)
     """The verdict's reasons (at most three), so an INCONCLUSIVE case says why."""
+    probe_seconds: dict[str, float] = field(default_factory=dict)
+    """Wall-clock seconds of each probe (Cost.seconds); the rest of ``duration_s`` is
+    preparation: worktrees, impact selection, and the baseline runs."""
+    prep_seconds: float = 0.0
+    run_dir: str = ""
 
 
 @dataclass
@@ -188,10 +194,13 @@ def run_case(
 ) -> CaseResult:
     slug = case.id.replace("/", "__").replace("#", "_")
     built = materialise(corpus, case, workdir / configuration.name / slug)
-    overrides: dict[str, Any] = {
-        "run": {"profile": configuration.profile, "short_circuit": False},
-        "llm": {"provider": configuration.provider},
-    }
+    overrides: dict[str, Any] = _deep_merge(
+        {
+            "run": {"profile": configuration.profile, "short_circuit": False},
+            "llm": {"provider": configuration.provider},
+        },
+        configuration.overrides,
+    )
     request = VerifyRequest(
         cwd=built.path,
         base=built.base,
@@ -199,7 +208,7 @@ def run_case(
         # The task comes from the commit message, as in real use (FR-CR-04); recorded LLM
         # answers were made the same way, so their prompts match byte for byte.
         transcript=case.transcript,
-        seed_hex=corpus.seed,
+        seed_hex=configuration.seed or corpus.seed,
         overrides=overrides,
     )
     outcome = run_verify(request, cache=cache)
@@ -226,6 +235,11 @@ def run_case(
         reasons=list(verdict.reasons[:3]),
         llm_errors=len(llm.errors) if llm else 0,
         signature=_signature(bundle),
+        probe_seconds={p.probe: round(p.cost.seconds, 3) for p in manifest.probes},
+        prep_seconds=round(
+            max(0.0, manifest.duration_s - sum(p.cost.seconds for p in manifest.probes)), 3
+        ),
+        run_dir=str(outcome.run_dir),
     )
 
 
@@ -250,6 +264,8 @@ def _cassettes(configuration: Configuration, cassettes: Path | None) -> Iterator
             # Maintainers record missing answers with readwrite; everyone else replays offline.
             mode = os.environ.get(EVAL_CASSETTE_MODE_ENV, "replay")
             os.environ[CASSETTE_MODE_ENV] = mode if mode in {"replay", "readwrite"} else "replay"
+            if configuration.cassette_mode in {"readwrite", "record"}:  # experiments only
+                os.environ[CASSETTE_MODE_ENV] = configuration.cassette_mode
         else:
             os.environ.pop(CASSETTE_DIR_ENV, None)
             os.environ.pop(CASSETTE_MODE_ENV, None)
@@ -270,8 +286,13 @@ def run_corpus(
     configurations: Sequence[str] | None = None,
     repeat: int = 1,
     workdir: Path | None = None,
+    case_filter: Sequence[str] | None = None,
 ) -> EvalReport:
     corpus = load_corpus(directory)
+    if case_filter:  # experiments on a subset: cases whose id contains any of the strings
+        corpus = dataclasses.replace(
+            corpus, cases=[c for c in corpus.cases if any(s in c.id for s in case_filter)]
+        )
     if any(c.remote for c in corpus.cases) and not allow_remote:
         raise UsageError(
             "this corpus has git cases that clone and run foreign code; pass --allow-remote "
@@ -294,6 +315,9 @@ def run_corpus(
             groups.setdefault(case.repo, []).append(case)
         for repo_name, cases in groups.items():
             cassettes = corpus.repos[repo_name].cassettes if repo_name in corpus.repos else None
+            if configuration.cassettes and repo_name is not None:
+                cassettes = (corpus.root / configuration.cassettes / repo_name).resolve()
+                cassettes.mkdir(parents=True, exist_ok=True)
             with _cassettes(configuration, cassettes), ThreadPoolExecutor(max_workers=jobs) as pool:
                 for rep in range(repeat):
                     root = base / f"rep{rep}"

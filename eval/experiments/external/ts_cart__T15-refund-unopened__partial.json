@@ -1,0 +1,58 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "BooleanLiteral"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "survived",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/refunds.ts",
+   "line": 13,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T15-refund-unopened/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/cart/refunds.ts": [
+   13,
+   14,
+   15
+  ]
+ }
+}

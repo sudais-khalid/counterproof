@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-r0hvuq65/rep0/rules/Vati-AI__rsl-taxathon_188']' returned non-zero exit status 128.

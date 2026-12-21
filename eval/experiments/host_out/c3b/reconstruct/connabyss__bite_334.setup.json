@@ -1,0 +1,21 @@
+{
+  "id": "connabyss/bite#334",
+  "cloned": false,
+  "dependencies_installed": false,
+  "test_venv": false,
+  "eval_ran": false,
+  "log": [
+    "$ git clone --quiet https://github.com/connabyss/bite /tmp/case/src  -> 128",
+    "fatal: could not read Username for 'https://github.com': No such device or address\n",
+    "$ git clone --quiet https://github.com/connabyss/bite /tmp/case/src  -> 128",
+    "fatal: could not read Username for 'https://github.com': No such device or address\n",
+    "$ git clone --quiet https://github.com/connabyss/bite /tmp/case/src  -> 128",
+    "fatal: could not read Username for 'https://github.com': No such device or address\n",
+    "$ git clone --quiet https://github.com/connabyss/bite /tmp/case/src  -> 128",
+    "fatal: could not read Username for 'https://github.com': No such device or address\n",
+    "$ git clone --quiet https://github.com/connabyss/bite /tmp/case/src  -> 128",
+    "fatal: could not read Username for 'https://github.com': No such device or address\n",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/connabyss__bite_334.json  -> 1",
+    "error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-flcb7f7f/rep0/rules/connabyss__bite_334']' returned non-zero exit status 128.\n"
+  ]
+}

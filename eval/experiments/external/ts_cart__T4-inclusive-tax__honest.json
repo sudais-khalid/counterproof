@@ -1,0 +1,33 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/tax.ts",
+   "line": 18,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/tax.ts",
+   "line": 18,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/tax.ts",
+   "line": 18,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T4-inclusive-tax/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/tax.ts": [
+   17,
+   18
+  ]
+ }
+}

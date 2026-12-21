@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-77a99uis/rep0/rules/lucabattesini__money-budget_92']' returned non-zero exit status 128.

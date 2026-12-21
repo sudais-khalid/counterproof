@@ -14,7 +14,7 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 
 from counterproof import __version__
 from counterproof.evidence.store import MANIFEST_NAME
-from counterproof.models import ProbeResult
+from counterproof.models import EVIDENCE_READING, ProbeResult
 from counterproof.report.bundle import RunBundle
 from counterproof.report.markdown import PROBE_ROWS, _llm_line, _probe_cell
 
@@ -104,6 +104,7 @@ def render_html(bundle: RunBundle) -> str:
     ]
     return env.get_template("report.html.j2").render(
         manifest=manifest,
+        reading=EVIDENCE_READING[manifest.verdict.verdict],
         version=__version__,
         manifest_sha256=bundle.manifest_sha256,
         profile=bundle.config.get("run", {}).get("profile", "?"),

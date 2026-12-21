@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-ogec02vs/rep0/rules/jordybc1503__qillqa_14']' returned non-zero exit status 128.

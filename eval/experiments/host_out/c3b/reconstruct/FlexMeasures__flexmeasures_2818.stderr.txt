@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-7aj_ij3q/rep0/rules/FlexMeasures__flexmeasures_2818']' returned non-zero exit status 128.

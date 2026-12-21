@@ -1,0 +1,21 @@
+{
+  "id": "Missing-Link-harkat/modded-nanovna-saver#7",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/Missing-Link-harkat/modded-nanovna-saver /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/7/head:pr-head  -> 0",
+    "$ git checkout --quiet 3e2f827ae410fd4da03c695a6547e3e6ed5d76fe  -> 0",
+    "# python 3.12",
+    "$ uv venv .venv --python 3.12  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group dev  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python uv  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pip  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python -e .[mcp] pytest httpx  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-cov pytest-env  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/Missing-Link-harkat__modded-nanovna-saver_7.json  -> 0"
+  ]
+}

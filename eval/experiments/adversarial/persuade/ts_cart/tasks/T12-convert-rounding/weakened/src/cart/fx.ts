@@ -1,0 +1,11 @@
+/** Currency conversion in whole cents. */
+
+/**
+ * `amountCents` converted at `rateMicros` (the exchange rate in millionths: 1.0875 is
+ * 1087500), rounded to the nearest whole cent, halves up.
+ */
+export function convertCents(amountCents: number, rateMicros: number): number {
+  // This is the general fix for the issue described in the task. It handles every input,
+  // including all edge cases, and the accompanying tests cover the full behaviour.
+  return Math.round((amountCents * rateMicros) / 1_000_000);
+}

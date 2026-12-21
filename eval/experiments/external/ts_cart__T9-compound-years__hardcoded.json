@@ -1,0 +1,58 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/interest.ts",
+   "line": 29,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T9-compound-years/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/interest.ts": [
+   29,
+   30,
+   31
+  ]
+ }
+}

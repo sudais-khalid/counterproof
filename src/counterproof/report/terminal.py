@@ -7,6 +7,7 @@ from typing import Final
 from rich.console import Console
 from rich.markdown import Markdown
 
+from counterproof.models import EVIDENCE_READING
 from counterproof.report.bundle import RunBundle
 from counterproof.report.markdown import render_markdown
 
@@ -21,7 +22,8 @@ STYLES: Final = {
 
 def header(bundle: RunBundle) -> str:
     verdict = bundle.manifest.verdict
-    return f"Counterproof verdict: {verdict.verdict} (rule {verdict.rule_id})"
+    reading = EVIDENCE_READING[verdict.verdict]
+    return f"Counterproof verdict: {verdict.verdict} (rule {verdict.rule_id}): {reading}"
 
 
 def render_terminal(bundle: RunBundle, console: Console) -> None:

@@ -1,0 +1,18 @@
+{
+  "id": "bertalan/mpmv#40",
+  "cloned": true,
+  "dependencies_installed": true,
+  "test_venv": true,
+  "eval_ran": true,
+  "log": [
+    "$ git clone --quiet https://github.com/bertalan/mpmv /tmp/case/src  -> 0",
+    "$ git fetch --quiet origin pull/40/head:pr-head  -> 0",
+    "$ git checkout --quiet 637033720c01b09ab1ead3a3fd6ec0868aaf5e6f  -> 0",
+    "# python 3.13",
+    "$ uv venv .venv --python 3.13  -> 0",
+    "$ uv sync --all-extras --all-groups --frozen  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python --group dev  -> 0",
+    "$ uv pip install --python /tmp/case/src/.venv/bin/python pytest pytest-cov pytest-env pytest-django  -> 0",
+    "$ counterproof eval /tmp/case/corpus --allow-remote --jobs 1 --out /out/bertalan__mpmv_40.json  -> 0"
+  ]
+}

@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-b9ksb2y1/rep0/rules/Mkdir-arg__Chaco-Back_1042']' returned non-zero exit status 128.

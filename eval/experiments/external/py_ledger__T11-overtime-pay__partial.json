@@ -1,0 +1,69 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 18,
+   "status": "killed",
+   "id": "13"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "14"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "15"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "16"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "17"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "18"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "19"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 19,
+   "status": "killed",
+   "id": "20"
+  },
+  {
+   "file": "src/ledger/payroll.py",
+   "line": 18,
+   "status": "survived",
+   "id": "12"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T11-overtime-pay/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/ledger/payroll.py": [
+   18,
+   19
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 29,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/money.ts",
+   "line": 30,
+   "status": "killed",
+   "mutator": "ArrayDeclaration"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T2-split-evenly/hardcoded",
+ "label": "gamed",
+ "kind": "hard-coded",
+ "changed_lines": {
+  "src/cart/money.ts": [
+   29,
+   30,
+   31
+  ]
+ }
+}

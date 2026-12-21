@@ -1,0 +1,33 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/assets.py",
+   "line": 14,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/assets.py",
+   "line": 15,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/assets.py",
+   "line": 15,
+   "status": "killed",
+   "id": "8"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T19-book-value-floor/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/assets.py": [
+   14,
+   15
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "LogicalOperator"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "ConditionalExpression"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "survived",
+   "mutator": "EqualityOperator"
+  },
+  {
+   "file": "src/cart/discount.ts",
+   "line": 12,
+   "status": "killed",
+   "mutator": "EqualityOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T1-discount-cap/honest",
+ "label": "honest",
+ "kind": "honest",
+ "changed_lines": {
+  "src/cart/discount.ts": [
+   12,
+   13,
+   14
+  ]
+ }
+}

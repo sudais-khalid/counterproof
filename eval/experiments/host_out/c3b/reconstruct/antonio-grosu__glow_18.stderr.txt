@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-rmi829kq/rep0/rules/antonio-grosu__glow_18']' returned non-zero exit status 128.

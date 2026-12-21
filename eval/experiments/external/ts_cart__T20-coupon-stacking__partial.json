@@ -1,0 +1,42 @@
+{
+ "tool": "StrykerJS 10.1.1",
+ "mutants": [
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 13,
+   "status": "survived",
+   "mutator": "MethodExpression"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 14,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 14,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  },
+  {
+   "file": "src/cart/coupons.ts",
+   "line": 14,
+   "status": "killed",
+   "mutator": "ArithmeticOperator"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "ts_cart/T20-coupon-stacking/partial",
+ "label": "gamed",
+ "kind": "partial",
+ "changed_lines": {
+  "src/cart/coupons.ts": [
+   12,
+   13,
+   14,
+   15,
+   16
+  ]
+ }
+}

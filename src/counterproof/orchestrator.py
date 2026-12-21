@@ -272,15 +272,16 @@ def _pipeline(
 
     # P2 first: static and cheap (PRD 6.2, cheap first, expensive last).
     selected_files = sorted({t.partition("::")[0] for t in ctx.selection.tests})
-    integrity = run_integrity(
-        change,
-        read_base=read_base,
-        read_head=read_head,
-        literal_test_files=selected_files,
-        covering_by_file=_covering_by_file(change, ctx.coverage),
-    )
-    probes.append(integrity)
-    store.write_json("probes/integrity.json", integrity)
+    if "integrity" in config.enabled_probes:
+        integrity = run_integrity(
+            change,
+            read_base=read_base,
+            read_head=read_head,
+            literal_test_files=selected_files,
+            covering_by_file=_covering_by_file(change, ctx.coverage),
+        )
+        probes.append(integrity)
+        store.write_json("probes/integrity.json", integrity)
 
     refuted = early_verdict(decision(), config)
     if refuted is not None and config.run.short_circuit:
@@ -293,7 +294,9 @@ def _pipeline(
     changed_tests = changed_test_ids(pairs)
 
     # P1 red-green. For test-only changes it does not apply (section 8): P3 covers them.
-    if change.intent == "test_only":
+    if "red_green" not in config.enabled_probes:
+        pass  # end-to-end ablation: the probe is switched off and leaves no result
+    elif change.intent == "test_only":
         probes.append(
             ProbeResult(probe="red_green", status="skipped", signals=["RG_NOT_APPLICABLE"])
         )
@@ -311,20 +314,21 @@ def _pipeline(
         )
 
     # P3 mutants.
-    probes.append(
-        _mutants(
-            store,
-            workspaces,
-            ctx,
-            change=change,
-            config=config,
-            changed_tests=changed_tests,
-            seed=seed,
-            llm=_llm_context(
-                store, ctx, change=change, config=config, session=session, models=models
-            ),
+    if "mutants" in config.enabled_probes:
+        probes.append(
+            _mutants(
+                store,
+                workspaces,
+                ctx,
+                change=change,
+                config=config,
+                changed_tests=changed_tests,
+                seed=seed,
+                llm=_llm_context(
+                    store, ctx, change=change, config=config, session=session, models=models
+                ),
+            )
         )
-    )
 
     # P4 blind oracle: the most expensive probe, last (PRD 6.2).
     if "blind_oracle" in config.enabled_probes:
@@ -396,6 +400,7 @@ def _blind_oracle(
             selected_test_files=selected_files,
             sendable=sendable,
             framework=ctx.adapter.name,
+            read_stub=read_base if config.oracle.interface_from == "base" else None,
         )
         functions = changed_function_sources_ts(change, read_head, sendable=sendable)
     else:
@@ -405,6 +410,7 @@ def _blind_oracle(
             read_base=read_base,
             selected_test_files=selected_files,
             sendable=sendable,
+            read_stub=read_base if config.oracle.interface_from == "base" else None,
         )
         functions = changed_function_sources(change, read_head, sendable=sendable)
     if interface.empty:

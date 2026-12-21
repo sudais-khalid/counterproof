@@ -1,0 +1,1 @@
+error: internal error: CalledProcessError: Command '['git', 'clone', '--quiet', '--filter=blob:none', '/tmp/case/src', '/tmp/cp-eval-sknjd2zd/rep0/rules/duathron__sigmaforge_30']' returned non-zero exit status 128.

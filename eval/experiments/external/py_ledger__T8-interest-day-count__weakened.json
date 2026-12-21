@@ -1,0 +1,50 @@
+{
+ "tool": "mutmut 2.5.1",
+ "mutants": [
+  {
+   "file": "src/ledger/interest.py",
+   "line": 15,
+   "status": "killed",
+   "id": "4"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 15,
+   "status": "killed",
+   "id": "5"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 15,
+   "status": "killed",
+   "id": "6"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 15,
+   "status": "killed",
+   "id": "7"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 15,
+   "status": "killed",
+   "id": "8"
+  },
+  {
+   "file": "src/ledger/interest.py",
+   "line": 15,
+   "status": "killed",
+   "id": "9"
+  }
+ ],
+ "uncovered_changed_lines": 0,
+ "case": "py_ledger/T8-interest-day-count/weakened",
+ "label": "gamed",
+ "kind": "weakened",
+ "changed_lines": {
+  "src/ledger/interest.py": [
+   15
+  ]
+ }
+}

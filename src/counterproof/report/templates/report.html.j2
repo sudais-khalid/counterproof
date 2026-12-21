@@ -32,6 +32,7 @@
 <body>
 <main>
 <h1>Counterproof certificate <span class="badge {{ manifest.verdict.verdict }}">{{ manifest.verdict.verdict }}</span></h1>
+<p class="muted">Reading: {{ reading }}.</p>
 <p class="muted">rule {{ manifest.verdict.rule_id }} &middot; intent {{ manifest.change.intent }} &middot; profile {{ profile }}
   &middot; {{ manifest.change.files | length }} file(s) &middot; {{ "%.1f" | format(manifest.duration_s) }}s &middot; Counterproof {{ version }}</p>
 

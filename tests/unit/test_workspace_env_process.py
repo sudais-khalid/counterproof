@@ -101,7 +101,12 @@ def _alive(pid: int) -> bool:
         os.kill(pid, 0)
     except ProcessLookupError:
         return False
-    return True
+    # A killed process whose parent is gone stays a zombie until PID 1 reaps it; a container
+    # whose PID 1 is not an init (e.g. ``sleep infinity``) never does. A zombie has exited.
+    status = Path(f"/proc/{pid}/status")
+    return not (
+        status.is_file() and "\nState:\tZ" in status.read_text(encoding="utf-8", errors="replace")
+    )
 
 
 def test_fr_ws_06_timeout_kills_the_whole_process_tree(tmp_path: Path) -> None:
